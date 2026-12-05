@@ -107,3 +107,93 @@ WITH yearly AS (
   - The plain index is not used. Home purchases (`loan_purpose = 1`) are 38% of all rows, so Postgres reads the whole table anyway (96 ms, same as no index).
   - The covering index is used (index-only scan, 57 ms), but it adds 33 MB and is still slower than reading `market_summary` (21 ms). We did not add it. Logged under "Things that didn't work" in `decisions.md`.
 - **Next step for the screen:** clicking a flagged county runs the same shape grouped by `lender_id` (joined through `lender_successor`, D17) and by `loan_purpose`, to show what moved.
+
+---
+
+## Queries the live app runs (12/5)
+Each one is a file in `app/api/` (the SQL is the exported `SQL…` constant). Timings: full load, 1,856,124 rows in `application` (NJ 2021–2025), local Postgres 16 on a laptop, median of 3 warm runs from `node app/scripts/explain.js`. No secondary index on `application`: each query reads the table once with a parallel sequential scan, and every answer is cached for a day at Vercel's edge, so the database sees each distinct URL about once a day. A filter like `year = 2025 AND loan_purpose = 1` matches 6.6% of rows; an index on (year, loan_purpose) could help here, but with edge caching each query runs about once a day, so we have not added one without a measured need.
+
+| ID | File | Screen | Plan | Time (ms) |
+|---|---|---|---|---|
+| Q-10 | `county-stats.js` | map, What changed?, Denial patterns | Parallel Seq Scan → Hash Join county → HashAggregate (525 groups) | 183 |
+| Q-11 | `amounts.js` | A loan like mine, map (typical loan) | Parallel Seq Scan (filter year, purpose, action) → HashAggregate | 51 |
+| Q-12a | `top-lenders.js` (each county) | map | Seq Scan → Hash Left Join lender_successor → HashAggregate → Sort → Unique (DISTINCT ON) | 69 |
+| Q-12b | `top-lenders.js` (one county, amount range) | A loan like mine | Seq Scan → GroupAggregate → top-N heapsort, LIMIT 10 | 47 |
+| Q-13a | `denial-reasons.js` | Denial patterns | Parallel Hash Join application_denial_reason → GroupAggregate | 83 |
+| Q-13b | `denial-reasons.js` (denials that gave a reason) | Denial patterns | Parallel Hash Semi Join (EXISTS) → GroupAggregate | 63 |
+| Q-14 | `merger.js` | What changed? | Seq Scan application, join filter on the two merged lender_ids → GroupAggregate | 139 |
+
+### Q-10 — Counts per year, purpose and county
+```sql
+SELECT a.year, a.loan_purpose, c.county_fips,
+       count(*)                                          AS applications,
+       count(*) FILTER (WHERE a.action_taken = 1)        AS loans,
+       count(*) FILTER (WHERE a.action_taken = 3)        AS denied,
+       count(*) FILTER (WHERE a.action_taken IN (1,2,3)) AS decisions
+FROM mme.application a
+JOIN mme.county c ON c.county_id = a.county_id
+WHERE a.action_taken BETWEEN 1 AND 5
+  AND a.loan_purpose IN (1, 2, 31, 32, 4)
+GROUP BY a.year, a.loan_purpose, c.county_fips;
+```
+- **Why not `market_summary`:** it counts preapproval denials (action 7) as denials and preapprovals as applications. The app's denial rate leaves preapprovals out, so it reads `application` directly. One call returns all 525 groups, and the page works out every county, neighbor and statewide rate from it.
+
+### Q-11 — Loans made per county and amount
+```sql
+SELECT c.county_fips, a.loan_amount, count(*) AS n
+FROM mme.application a
+JOIN mme.county c ON c.county_id = a.county_id
+WHERE a.year = $1 AND a.loan_purpose = $2 AND a.action_taken = 1
+GROUP BY c.county_fips, a.loan_amount;
+```
+- The public file reports loan amounts as $10k band midpoints, so 2025 home purchase loans come back as 3,504 rows. From those the page computes exact medians (county, neighbors pooled, all NJ) and "loans within ±10% of $X" for any amount, without another query.
+
+### Q-12 — Top lenders (mergers roll up to the successor, D17)
+```sql
+WITH made AS (
+  SELECT a.county_id, coalesce(s.successor_lender_id, a.lender_id) AS group_id
+  FROM mme.application a
+  LEFT JOIN mme.lender_successor s ON s.lender_id = a.lender_id
+  WHERE a.year = $1 AND a.loan_purpose = $2 AND a.action_taken = 1
+    AND ($3::smallint IS NULL OR a.county_id = $3)
+    AND a.loan_amount BETWEEN $4 AND $5
+)
+SELECT c.county_fips, l.name, count(*) AS n
+FROM made m
+JOIN mme.lender l ON l.lender_id = m.group_id
+JOIN mme.county c ON c.county_id = m.county_id
+GROUP BY c.county_fips, l.lender_id, l.name
+ORDER BY n DESC, l.name
+LIMIT 10;
+-- Q-12a wraps the same CTE in SELECT DISTINCT ON (county_fips) … ORDER BY county_fips, n DESC, name
+```
+
+### Q-13 — Denial reasons per purpose
+```sql
+SELECT a.loan_purpose, r.reason, count(*) AS n
+FROM mme.application a
+JOIN mme.application_denial_reason r ON r.application_id = a.application_id
+WHERE a.year = $1 AND a.action_taken = 3 AND a.loan_purpose IN (1, 2, 31, 32, 4)
+GROUP BY a.loan_purpose, r.reason;
+
+-- denominator: denials that gave at least one reason
+SELECT a.loan_purpose, count(*) AS n
+FROM mme.application a
+WHERE a.year = $1 AND a.action_taken = 3 AND a.loan_purpose IN (1, 2, 31, 32, 4)
+  AND EXISTS (SELECT 1 FROM mme.application_denial_reason r WHERE r.application_id = a.application_id)
+GROUP BY a.loan_purpose;
+```
+
+### Q-14 — Loans made by merged lenders, per year
+```sql
+SELECT s.successor_lender_id AS group_id, n.name AS successor_name, o.name AS predecessor_name,
+       a.year, (a.lender_id = s.lender_id) AS is_predecessor, count(*) AS loans
+FROM mme.lender_successor s
+JOIN mme.lender o ON o.lender_id = s.lender_id
+JOIN mme.lender n ON n.lender_id = s.successor_lender_id
+JOIN mme.application a ON a.lender_id IN (s.lender_id, s.successor_lender_id)
+WHERE a.loan_purpose = $1 AND a.action_taken = 1
+GROUP BY 1, 2, 3, 4, 5
+ORDER BY 1, 4;
+```
+- The slowest query (139 ms): the `IN (…)` join condition is checked against every home purchase row. An index on `application (lender_id)` would turn it into two index lookups, but it would cost about 40 MB for a screen that is cached for a day, so we left it out.
