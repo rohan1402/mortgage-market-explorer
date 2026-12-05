@@ -8,7 +8,7 @@ Read this before writing code in this repo. Four people use AI assistants here; 
 - Setup is `./setup.sh` (see `README.md`). If it breaks for someone, fix the script rather than adding manual steps.
 
 ## What this is
-Mortgage Market Explorer: a web app that answers real questions about New Jersey mortgage markets using public HMDA data (2021–2024, ≥1M application rows). It is a graduate DBMS course project; the database design and query performance are graded as heavily as the app. Full context: `PROJECT.md`. Investigations we build: `docs/investigations.md`.
+Mortgage Market Explorer: a web app that answers real questions about New Jersey mortgage markets using public HMDA data (2021–2025, ≥1M application rows). It is a graduate DBMS course project; the database design and query performance are graded as heavily as the app. Full context: `PROJECT.md`. Investigations we build: `docs/investigations.md`.
 
 ## Ground rules
 - **The schema lives in `db/schema.sql`.** Never create or alter tables from app code or ORM auto-migrations. Change `schema.sql`, update `docs/erd.md`, and note the reason in `docs/decisions.md`.
@@ -22,7 +22,7 @@ Mortgage Market Explorer: a web app that answers real questions about New Jersey
 - Secrets (`DATABASE_URL`, session keys) come from environment variables / `.env`, which is git-ignored.
 
 ## Stack
-**[OPEN — D4/D5 in docs/open-decisions.md]** PostgreSQL is decided. Update this section once the backend, frontend and host are chosen.
+PostgreSQL on Supabase (free tier). Web app in `app/`: plain HTML/JS page + Node serverless API on Vercel, using `pg` with hand-written SQL and a read-only role (`mme_reader`). No sign-in: public, read-only data. See `app/README.md`.
 
 ## Layout
 ```

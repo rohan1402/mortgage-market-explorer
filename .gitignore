@@ -13,3 +13,4 @@ data/raw/
 *.zip
 # personal Claude Code settings
 .claude/settings.local.json
+.vercel

@@ -72,6 +72,17 @@
 - **Cost of this choice:** the denial-reasons drill-down in Investigation 2 needs a join back to `application`. `query-log.md` lists "denial table join vs. four columns" as a query to time at all three sizes.
 - **Status:** in the schema since 10/10. Timing comparison still to run.
 
+### 2026-12-05 — Stack and hosting (D4, D5), and 2025 data
+- **Context:** the final needs a live public app on the full data. The professor asked whether the use case needs sign-in; it doesn't, since every number comes from public HMDA data and nothing is saved per user.
+- **Decision:**
+  - Database: PostgreSQL on Supabase's free tier (500 MB). The full load is 254 MB.
+  - App: the design demo's page (`demo/`) wired to a small Node API on Vercel (`app/`). SQL is hand-written and parameterized, one file per query.
+  - No sign-in and no roles. The app connects as `mme_reader`, which can only `SELECT` (`db/readonly_role.sql`), so access control is enforced by the database itself. `app_user`, `saved_investigation` and `watchlist_item` stay in the schema, empty and not readable by the app.
+  - Data now covers 2021–2025 (1,856,124 applications).
+- **Why:** Vercel and Supabase are free and deploy from GitHub. The API sends counts, not rows, and the page applies the minimum-volume rule, so one cached answer serves every filter setting and the database sees few queries.
+- **Cost of this choice:** free Supabase projects pause after 7 days without traffic, and the first request after a pause is slow.
+- **Status:** decided 12/5 (Rohan).
+
 ## Things that didn't work
 <!-- Required for the final. Log failures as they happen: what we tried, what went wrong, what we did instead. -->
 

@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Downloads the raw files etl/load.sh needs into data/raw/ (git-ignored, about 660 MB for 4 years).
+# Downloads the raw files etl/load.sh needs into data/raw/ (git-ignored, about 900 MB for 5 years).
 # Skips files that are already there, so it is safe to re-run after a failed download.
 #
 # Usage:
-#   etl/download.sh                  # NJ 2021–2024
+#   etl/download.sh                  # NJ 2021–2025
 #   YEARS=2023 etl/download.sh       # one year only (about 110 MB), for a quick start
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 RAW="data/raw"
-YEARS="${YEARS:-2021 2022 2023 2024}"
+YEARS="${YEARS:-2021 2022 2023 2024 2025}"
 HMDA="https://ffiec.cfpb.gov/v2/data-browser-api/view"   # HMDA Data Browser API (FFIEC/CFPB)
 ADJ="https://www2.census.gov/geo/docs/reference/county_adjacency/county_adjacency2023.txt"
 mkdir -p "$RAW"
