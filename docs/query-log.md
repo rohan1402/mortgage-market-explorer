@@ -197,3 +197,5 @@ GROUP BY 1, 2, 3, 4, 5
 ORDER BY 1, 4;
 ```
 - The slowest query (139 ms): the `IN (…)` join condition is checked against every home purchase row. An index on `application (lender_id)` would turn it into two index lookups, but it would cost about 40 MB for a screen that is cached for a day, so we left it out.
+
+- **On Supabase (free tier), first call from Vercel:** 0.4–5 s per endpoint before caching; later calls are served from Vercel's edge cache in 0.2–0.4 s (checked 12/5).

@@ -1,0 +1,9 @@
+# CLI deploys upload the repo folder; only app/ is needed
+data/
+from-junemo/
+analysis/
+demo/
+docs/
+etl/
+.env
+**/node_modules

@@ -20,7 +20,7 @@ _Updated 2026-10-18. When you finish or start a task, update this section in the
 | **Fri 10/23, end of day** | Project page live on Canvas: a midterm page with the ER diagram, schema, data plan and mockups (the proposal already has its own page) | 4 | Alex, Rohan | 🟡 Draft: [docs/midterm-page.md](docs/midterm-page.md). Mockups still to add; not on Canvas yet. |
 | **Fri 10/23, end of day** | ER diagram, schema and data plan (on the page) | 3 | Juhun | ✅ Done: [ERD](docs/erd.md), [schema](db/schema.sql), [data plan](docs/data-plan.md) (PR #3 merged 10/18). On the draft page. |
 | **Fri 10/23, end of day** | Mockups, at least one screen per user type (on the page) | 4 | Junemo | 🟡 In progress |
-| Wed 12/9, 11:59 PM | Live app + sample sign-ins (3 of the 15 pts for ≥1M rows) | 15 | Rohan | 🟡 App built on NJ 2021–2025 (1.86M rows), [PR #10](https://github.com/rohan1402/mortgage-market-explorer/pull/10). Supabase + Vercel deploy in progress. No sign-in needed (public, read-only data). |
+| Wed 12/9, 11:59 PM | Live app + sample sign-ins (3 of the 15 pts for ≥1M rows) | 15 | Rohan | 🟡 App built on NJ 2021–2025 (1.86M rows), [PR #10](https://github.com/rohan1402/mortgage-market-explorer/pull/10). Live: https://mortgage-market-explorer.vercel.app (Supabase + Vercel). No sign-in needed (public, read-only data). |
 | Wed 12/9, 11:59 PM | User guides | 4 | TBD | ⬜ Not started |
 | Wed 12/9, 11:59 PM | Documented code + project page | 8 | TBD | ⬜ Not started |
 | Thu 12/10, in class | Final presentation, up to 15 min | 10 | TBD | ⬜ Not started |
