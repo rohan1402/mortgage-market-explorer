@@ -181,7 +181,7 @@ function getCountyMetrics(f){
 function loanCounties(f,amount,tolerance){
   const [lo,hi]=range(amount,tolerance);let total=0;const per={};
   for(const [c,a,n] of store.get(U.amounts(f)).rows){ if(a>=lo&&a<=hi){per[c]=(per[c]||0)+n;total+=n;} }
-  const counties=Object.entries(geography).map(([id,c])=>{const all=counts(f.year,f.purpose,[id]).loans,count=per[id]||0;return {id,name:c.n,total:all,count,share:all?100*count/all:null,eligible:all>=f.minSample};})
+  const counties=Object.entries(geography).map(([id,c])=>{const all=counts(f.year,f.purpose,[id]).loans,count=per[id]||0;return {id,name:c.n,total:all,count,share:all?100*count/all:null,eligible:count>=f.minSample};})
     .sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
   return {lo,hi,total,counties,top:counties.filter(c=>c.eligible&&c.count>0).slice(0,5)};
 }

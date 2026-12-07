@@ -19,9 +19,9 @@ The web app: one page (`public/index.html`) with the five screens, and a small r
 ## Run it locally
 ```bash
 cd app && npm install
-DATABASE_URL=postgresql:///mme npm run dev     # http://localhost:3000
+DATABASE_URL=postgresql://localhost:5432/mme npm run dev     # http://localhost:3000
 ```
-`node scripts/explain.js` prints `EXPLAIN (ANALYZE, BUFFERS)` for every API query.
+`DATABASE_URL=postgresql://localhost:5432/mme node scripts/explain.js` prints `EXPLAIN (ANALYZE, BUFFERS)` for every API query.
 
 ## Deploy
 Vercel project with **Root Directory = `app`** and one environment variable, `DATABASE_URL` (the `mme_reader` connection string from Supabase's pooler). Pushing to `main` redeploys.
