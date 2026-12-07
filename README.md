@@ -48,11 +48,11 @@ Still open: D8, D12–D15, D18 ([open decisions](docs/open-decisions.md)). D6 an
 _Filled in automatically on every push to `main`. Run `scripts/status.sh` to see this brief in your terminal._
 <!-- activity:start -->
 
+- 2026-12-07 · Rohan Pant · Merged PR #12: A loan like mine: apply the minimum sample to loans in the amount range
 - 2026-12-06 · Rohan Pant · Merged PR #10: Live app on real HMDA data (2021–2025)
 - 2026-10-22 · Muchtime · Merged PR #9: Add midterm mockup screenshots and presentation guide
 - 2026-10-21 · Muchtime · Merged PR #8: Update standalone demo with shared data adapter and URL filters
 - 2026-10-20 · Muchtime · Merged PR #7: Add standalone mortgage market explorer demo
-- 2026-10-18 · Rohan Pant · Merged PR #6
 
 <!-- activity:end -->
 
