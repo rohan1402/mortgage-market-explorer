@@ -34,7 +34,6 @@
 .m3-bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;z-index:2}
 .m3-bar button{font:600 14px 'Public Sans',sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(14,26,31,.86);color:#EEF3F2;cursor:pointer}
 .m3-bar button[aria-pressed=true]{background:#EEF3F2;color:#0B1418;border-color:#EEF3F2}
-.m3-bar .m3-play{background:#F5B54A;color:#1B1405;border-color:#F5B54A;min-width:84px}
 .m3-bar button:focus-visible{outline:3px solid #F5B54A;outline-offset:2px}
 .m3-year{position:absolute;right:16px;top:10px;font:500 clamp(36px,6vw,64px)/1 'Newsreader',Georgia,serif;color:rgba(238,243,242,.9);pointer-events:none;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .m3-home{position:absolute;left:12px;top:12px;z-index:2;font:600 14px 'Public Sans',sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(14,26,31,.86);color:#EEF3F2;cursor:pointer}
@@ -45,7 +44,7 @@
 
   function unmount() {
     if (!V) return;
-    V.dead = true; cancelAnimationFrame(V.raf); clearInterval(V.timer); clearTimeout(V.firstFly);
+    V.dead = true; cancelAnimationFrame(V.raf); clearTimeout(V.firstFly);
     if (V.ro) V.ro.disconnect();
     if (V.renderer) { V.renderer.dispose(); V.renderer.forceContextLoss(); }
     V = null;
@@ -121,8 +120,7 @@
     const year = el('div', 'm3-year'); year.setAttribute('aria-hidden', 'true');
     const home = el('button', 'm3-home'); home.type = 'button'; home.textContent = 'Show all of New Jersey';
     const bar = el('div', 'm3-bar'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Year');
-    const play = el('button', 'm3-play', bar); play.type = 'button'; play.textContent = 'Play';
-    d.years.forEach(y => { const b = el('button', '', bar); b.type = 'button'; b.dataset.y = y; b.textContent = y; b.onclick = () => { stopPlay(); last.onYear(y); }; });
+    d.years.forEach(y => { const b = el('button', '', bar); b.type = 'button'; b.dataset.y = y; b.textContent = y; b.onclick = () => last.onYear(y); });
     v.ui = { year, bar, home };
 
     const C = {}, pickables = [];
@@ -152,16 +150,6 @@
       fly(new THREE.Vector3(c.cx + dist * .2, c.th + dist * 1.0, c.cz + dist * .75), new THREE.Vector3(c.cx, c.th * .5, c.cz), 1600);
     };
     home.onclick = () => { v.autoSpin = false; last.onPick(null); };
-
-    // play through the years
-    function stopPlay() { v.playing = false; clearInterval(v.timer); play.textContent = 'Play'; }
-    play.onclick = () => {
-      if (v.playing) { stopPlay(); return; }
-      v.playing = true; play.textContent = 'Pause';
-      const ys = last.years; let i = last.year === ys.at(-1) ? 0 : ys.indexOf(last.year) + 1;
-      last.onYear(ys[i]);
-      v.timer = setInterval(() => { i++; if (i >= ys.length || v.dead) { stopPlay(); return; } last.onYear(ys[i]); }, 2200);
-    };
 
     // hover and click
     const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), cv = renderer.domElement;
