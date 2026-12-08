@@ -7,7 +7,7 @@ DBMS course project, Fall 2026: Alex Goferman, Rohan Pant, Junemo Moon, Juhun Ki
 
 ## Project status
 <!-- status:start -->
-_Updated 2026-10-18. When you finish or start a task, update this section in the same commit._
+_Updated 2026-12-08. When you finish or start a task, update this section in the same commit._
 
 **Where we are:** the data and schema are done, and the midterm work is split (owners below). Everything is to be finalized by **Tue 10/20, 3:00 PM**. We pitch **Thu 10/22, 6–9 PM**, and the project page is due **Fri 10/23, end of day** (grading starts 10/24).
 
@@ -29,12 +29,12 @@ _Updated 2026-10-18. When you finish or start a task, update this section in the
 ✅ done · 🟡 in progress · ⬜ not started. Late = −5 points. Midterm owners and pitch split are from the team's plan for 10/22. Course dates: professor's Canvas notes of 10/9 and 10/12.
 
 ### Done so far (newest first, keep about 5)
+- **12/8** 3D county view on "Market vs. its neighbors" (Open 3D view): counties as blocks, height = loans made, color = denial rate, year play button. Uses the same county-stats data, no new query.
 - **12/5** App built on real data, NJ 2021–2025 (1,856,124 applications, 254 MB). Stack: Supabase + Vercel (D4, D5).
 - **10/18** Four investigations, with denial reasons as its own (Denial patterns). D1 and D20 decided; docs and midterm page updated.
 - **10/18** ERD, design alternatives and query log merged (PR #3).
 - **10/18** Midterm page drafted: [docs/midterm-page.md](docs/midterm-page.md).
 - **10/18** The project page will be a live Canvas page, as the course requires (D7 updated).
-- **10/10** NJ HMDA 2021–2024 loaded: 1,537,805 applications, 211 MB, rebuilds from empty in about a minute.
 
 ### Next up
 1. Finalize every midterm piece by Tue 10/20, 3:00 PM.
