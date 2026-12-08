@@ -1,4 +1,6 @@
-/* Turning 3D New Jersey map behind the start page cards.
+/* Turning 3D New Jersey map: behind the start page cards, and the top 5 map on "A loan like mine".
+   Options: wide (true = start page, map pushed right on wide screens), labels ({id: text} to label
+   only some counties; left out = every county by name).
    Each county is a raised block: height = loans made in the selected year,
    color = denial rate (same colors as the 3D map on "Market vs. its neighbors").
    Uses the county-stats rows the page already loaded (no new query).
@@ -68,13 +70,13 @@
       return { id, mesh, el, target: 2, delay: i * 70, lx: c.x - CX, lz: c.y - CY };
     });
 
-    const target = new T.Vector3(0, 0, -10);
+    const target = new T.Vector3(0, 0, d.wide ? -10 : 30);
     function resize() {
       const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
       renderer.setSize(w, h, false); camera.aspect = w / h;
-      if (w > 900) camera.setViewOffset(w, h, -w * 0.2, h * 0.03, w, h); else camera.clearViewOffset();
+      if (d.wide && w > 900) camera.setViewOffset(w, h, -w * 0.2, h * 0.03, w, h); else camera.clearViewOffset();
       camera.updateProjectionMatrix();
-      camera.position.set(0, w > 900 ? 700 : 760, w > 900 ? 820 : 900); camera.lookAt(target);
+      const far = d.wide && w > 900; camera.position.set(0, far ? 700 : d.wide ? 760 : 740, far ? 820 : d.wide ? 900 : 860); camera.lookAt(target);
     }
     const ro = new ResizeObserver(resize); ro.observe(host); resize();
 
@@ -82,7 +84,7 @@
     function frame(now) {
       raf = requestAnimationFrame(frame);
       const t = now - t0;
-      world.rotation.y = still ? 0 : t * 0.00006;
+      world.rotation.y = still ? 0 : d.wide ? t * 0.00006 : Math.sin(t * 0.0002) * 0.5;
       blocks.forEach(b => {
         const k = still ? 1 : Math.min(1, Math.max(0, (t - 400 - b.delay) / 1400)), e = 1 - Math.pow(1 - k, 3);
         b.mesh.scale.z += ((1 + (b.target - 1) * e) - b.mesh.scale.z) * (k < 1 ? 1 : 0.08);
@@ -102,6 +104,8 @@
         blocks.forEach(b => {
           b.target = Math.max(2, (d.loans[b.id] || 0) * 80 / d.maxLoans);
           b.mesh.material.color.set(d.fills[b.id] || '#3A4A50');
+          const txt = d.labels ? d.labels[b.id] : d.counties[b.id].n;
+          b.el.textContent = txt || ''; b.el.hidden = !txt; b.el.style.zIndex = txt && d.labels ? String(10 - parseInt(txt, 10)) : ''; b.el.classList.toggle('s3-rank', !!d.labels);
         });
       },
       destroy() {
