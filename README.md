@@ -7,7 +7,7 @@ DBMS course project, Fall 2026: Alex Goferman, Rohan Pant, Junemo Moon, Juhun Ki
 
 ## Project status
 <!-- status:start -->
-_Updated 2026-10-18. When you finish or start a task, update this section in the same commit._
+_Updated 2026-12-06. When you finish or start a task, update this section in the same commit._
 
 **Where we are:** the data and schema are done, and the midterm work is split (owners below). Everything is to be finalized by **Tue 10/20, 3:00 PM**. We pitch **Thu 10/22, 6–9 PM**, and the project page is due **Fri 10/23, end of day** (grading starts 10/24).
 
@@ -21,7 +21,7 @@ _Updated 2026-10-18. When you finish or start a task, update this section in the
 | **Fri 10/23, end of day** | ER diagram, schema and data plan (on the page) | 3 | Juhun | ✅ Done: [ERD](docs/erd.md), [schema](db/schema.sql), [data plan](docs/data-plan.md) (PR #3 merged 10/18). On the draft page. |
 | **Fri 10/23, end of day** | Mockups, at least one screen per user type (on the page) | 4 | Junemo | 🟡 In progress |
 | Wed 12/9, 11:59 PM | Live app + sample sign-ins (3 of the 15 pts for ≥1M rows) | 15 | Rohan | 🟡 App built on NJ 2021–2025 (1.86M rows), [PR #10](https://github.com/rohan1402/mortgage-market-explorer/pull/10). Live: https://mortgage-market-explorer.vercel.app (Supabase + Vercel). No sign-in needed (public, read-only data). |
-| Wed 12/9, 11:59 PM | User guides | 4 | TBD | ⬜ Not started |
+| Wed 12/9, 11:59 PM | User guides | 4 | Juhun | 🟡 Draft: [docs/user-guide.md](docs/user-guide.md), all four screens with screenshots. Numbers to re-check against the live site before 12/9. |
 | Wed 12/9, 11:59 PM | Documented code + project page | 8 | TBD | ⬜ Not started |
 | Thu 12/10, in class | Final presentation, up to 15 min | 10 | TBD | ⬜ Not started |
 | Before 12/10 | Bonus: real bugs found in other teams' apps | +2 | Anyone | — |
@@ -29,17 +29,17 @@ _Updated 2026-10-18. When you finish or start a task, update this section in the
 ✅ done · 🟡 in progress · ⬜ not started. Late = −5 points. Midterm owners and pitch split are from the team's plan for 10/22. Course dates: professor's Canvas notes of 10/9 and 10/12.
 
 ### Done so far (newest first, keep about 5)
+- **12/6** User interaction guide drafted: [docs/user-guide.md](docs/user-guide.md), 12 screenshots in `docs/images/guide/`. Team decided: no sign-in feature for the final (public, read-only data).
 - **12/5** App built on real data, NJ 2021–2025 (1,856,124 applications, 254 MB). Stack: Supabase + Vercel (D4, D5).
 - **10/18** Four investigations, with denial reasons as its own (Denial patterns). D1 and D20 decided; docs and midterm page updated.
 - **10/18** ERD, design alternatives and query log merged (PR #3).
 - **10/18** Midterm page drafted: [docs/midterm-page.md](docs/midterm-page.md).
 - **10/18** The project page will be a live Canvas page, as the course requires (D7 updated).
-- **10/10** NJ HMDA 2021–2024 loaded: 1,537,805 applications, 211 MB, rebuilds from empty in about a minute.
 
 ### Next up
-1. Finalize every midterm piece by Tue 10/20, 3:00 PM.
-2. Put the midterm page on Canvas from [docs/midterm-page.md](docs/midterm-page.md) and add the mockups.
-3. Rehearse the pitch before Thu 10/22.
+1. Re-check the figures quoted in the user guide against the live site, then put the guide on the project page (by Wed 12/9).
+2. Documented code + project page (8 pts) and final presentation (12/10): assign owners.
+3. Rehearse the final presentation.
 
 Still open: D8, D12–D15, D18 ([open decisions](docs/open-decisions.md)). D6 and D11 are covered by the team plan above.
 <!-- status:end -->
