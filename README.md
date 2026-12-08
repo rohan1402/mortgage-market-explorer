@@ -29,6 +29,7 @@ _Updated 2026-12-08. When you finish or start a task, update this section in the
 ✅ done · 🟡 in progress · ⬜ not started. Late = −5 points. Midterm owners and pitch split are from the team's plan for 10/22. Course dates: professor's Canvas notes of 10/9 and 10/12.
 
 ### Done so far (newest first, keep about 5)
+- **12/8** Start page has the 3D New Jersey map turning slowly behind the cards (height = loans made, color = denial rate). Same county-stats data, no new query.
 - **12/8** "Market vs. its neighbors" map is now 3D: counties as blocks (height = loans made, color = the measure picked), click to fly in, year buttons. Uses the same county-stats data, no new query.
 - **12/5** App built on real data, NJ 2021–2025 (1,856,124 applications, 254 MB). Stack: Supabase + Vercel (D4, D5).
 - **10/18** Four investigations, with denial reasons as its own (Denial patterns). D1 and D20 decided; docs and midterm page updated.
