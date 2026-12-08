@@ -221,5 +221,5 @@ Click **Apply**. The screen reloads with the new settings and the URL updates, s
 | "No county meets the minimum sample size" | Your amount or purpose is rare, or the minimum is set high. | Widen the tolerance, lower the minimum sample size, or choose a different year in Filters. |
 | Numbers differ from the FFIEC site | The app excludes preapprovals and purchased loans, and uses the denial-rate formula above. | Compare like for like; see section 6. |
 | A number did not change after a data reload | Responses are cached for one day. | Wait for the cache to expire, or reload with a changed filter. |
-| A county is on the map but not in a ranking | It is below the minimum sample size. | Lower the minimum in Filters to include it. |
+| A county is on the map but not in a ranking | It is below the minimum sample size. On *A loan like mine* the rule counts loans within the amount band, not all loans in the county. | Lower the minimum or widen the tolerance in Filters to include it. |
 | Settings reset after closing the browser | The app keeps no account and no saved state. | Bookmark the URL; it carries the filter settings. |
