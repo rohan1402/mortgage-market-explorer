@@ -101,7 +101,7 @@ WITH yearly AS (
 | 1.54M (1,537,805) | B + index on (`loan_purpose`, `county_id`, `year`) | Parallel Seq Scan; the index is not used | 96 |
 | 1.54M (1,537,805) | B + covering index on (`loan_purpose`, `county_id`, `year`) INCLUDE (`action_taken`) | Parallel Index Only Scan, Heap Fetches 0 (after VACUUM) | 57 |
 
-- **How it was timed (10/18):** PostgreSQL 16, each load built with `etl/load.sh` (`SAMPLE=10000`, `SAMPLE=100000`, full). Each time is the median "Execution Time" of 7 `EXPLAIN ANALYZE` runs after one warm-up run. The two index rows were timed with the index created, then dropped again; neither index is in `db/schema.sql`.
+- **How it was timed (10/18):** on the 2021–2024 load (1,537,805 rows; 2025 was added later), PostgreSQL 16, each load built with `etl/load.sh` (`SAMPLE=10000`, `SAMPLE=100000`, full). Each time is the median "Execution Time" of 7 `EXPLAIN ANALYZE` runs after one warm-up run. The two index rows were timed with the index created, then dropped again; neither index is in `db/schema.sql`.
 - **What we learned:**
   - The summary table (A) is faster at every size, and the gap grows with the data: about 2x at 10k, 3x at 100k and 4.5x at 1.54M rows. This is the evidence for D9 (`decisions.md`).
   - The plain index is not used. Home purchases (`loan_purpose = 1`) are 38% of all rows, so Postgres reads the whole table anyway (96 ms, same as no index).

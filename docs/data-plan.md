@@ -7,7 +7,7 @@
 
 | Source | What we take | How we get it |
 |---|---|---|
-| HMDA public Loan/Application Register (FFIEC/CFPB) | One row per mortgage application, NJ, 2021–2024, every outcome except purchased loans **[D3, D16]** | Data Browser CSV download per year |
+| HMDA public Loan/Application Register (FFIEC/CFPB) | One row per mortgage application, NJ, 2021–2025, every outcome except purchased loans **[D3, D16]** | Data Browser CSV download per year |
 | HMDA Data Browser filers list | Lender name by LEI | Data Browser `filers` API, per year |
 | Lender mergers | Which lender became which, and when **[D17]** | Verified by hand from press releases, kept in `etl/lender_successor.csv` |
 | U.S. Census county adjacency file | Which counties border which | census.gov reference files |
@@ -17,10 +17,12 @@ All data is **real, public data**. Nothing is generated for now: Homebuyer and A
 
 ## Rows per table
 
+`application`, `application_denial_reason` and `data_release` are from the 2021–2025 load. The other counts are from the 10/10 load of 2021–2024 and have not been re-measured.
+
 | Table | Rows | Source | Written by |
 |---|---|---|---|
-| `application` | **1,537,805** | HMDA LAR | Import script (`etl/load.sh`) |
-| `application_denial_reason` | **319,827** | HMDA LAR | Import script |
+| `application` | **1,856,124** | HMDA LAR | Import script (`etl/load.sh`) |
+| `application_denial_reason` | **388,051** | HMDA LAR | Import script |
 | `market_summary` | **107,327** | Derived from `application` **[D9]** | Import script |
 | `lender` | **1,269** | Filers list | Import script |
 | `lender_successor` | **1** (Lakeland Bank → Provident Bank, 2024-05-16) | Hand-verified **[D17]** | Import script, from `etl/lender_successor.csv` |
@@ -28,7 +30,7 @@ All data is **real, public data**. Nothing is generated for now: Homebuyer and A
 | `county_adjacency` | **116** | Census | Import script |
 | `census_tract` | **8,464** (tract × year) | HMDA census fields | Import script |
 | lookup tables | 3–19 each | HMDA data dictionary | Seed script |
-| `data_release` | 4 (one per year) | Import log | Import script |
+| `data_release` | 5 (one per year) | Import log | Import script |
 | `app_user`, `saved_investigation`, `watchlist_item` | 0 for now **[D2]** | Users | Owner user (once accounts exist) |
 
 ## Cleaning rules
@@ -49,9 +51,12 @@ All data is **real, public data**. Nothing is generated for now: Homebuyer and A
 | 2022 | 414,459 | 47,487 | 3,515 | 312 | 363,145 |
 | 2023 | 293,775 | 32,075 | 1,577 | 162 | 259,961 |
 | 2024 | 323,940 | 33,936 | 1,704 | 139 | 288,161 |
-| **Total** | **1,739,859** | **192,386** | **8,755** | **913** | **1,537,805** |
+| 2025 | 370,769 | 48,316 | 3,924 | 210 | 318,319 |
+| **Total** | **2,110,628** | **240,702** | **12,679** | **1,123** | **1,856,124** |
 
 ## Measured sizes
+
+The table below is from the 10/10 load of 2021–2024 (1,537,805 rows). The full 2021–2025 database is about **254 MB**.
 
 The narrow `application` table **[D10]** measures **94 bytes per row** (first load: 129). Its columns are ordered 8-, 4-, 2-, 1-byte, then variable width, so Postgres adds no alignment padding.
 

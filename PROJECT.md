@@ -65,7 +65,7 @@ The set (covers all five of the professor's examples in four investigations, plu
 
 ## 6. Data
 
-- **Source:** HMDA public Loan/Application Register (FFIEC/CFPB), **New Jersey, 2021 to 2024 [OPEN: confirm years]**. About 1.74M applications before cleaning (2021: ~708k, 2022: ~414k, 2023: ~294k, 2024: ~324k).
+- **Source:** HMDA public Loan/Application Register (FFIEC/CFPB), **New Jersey, 2021 to 2025**. About 2.11M applications before cleaning (2021: ~708k, 2022: ~414k, 2023: ~294k, 2024: ~324k, 2025: ~371k); 1,856,124 kept.
 - **Supporting:** HMDA reporter panel (lender names), Census county adjacency file (neighbors), county and tract reference data (already appended to HMDA rows).
 - **Primary table:** `application`, target ≥1M rows after cleaning, narrow and coded.
 - Details: [`docs/data-plan.md`](docs/data-plan.md). Schema: [`db/schema.sql`](db/schema.sql). ERD: [`docs/erd.md`](docs/erd.md).

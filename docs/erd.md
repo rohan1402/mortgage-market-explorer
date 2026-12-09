@@ -170,12 +170,12 @@ erDiagram
 
 ## Tables at a glance
 
-Row counts are measured from the 10/10 full load (details and sources in [`data-plan.md`](data-plan.md)).
+Row counts for `application`, `application_denial_reason` and `data_release` are from the full 2021–2025 load. The other counts are from the 10/10 load of 2021–2024 and have not been re-measured (details in [`data-plan.md`](data-plan.md)).
 
 | Group | Table | Rows | Primary key | Notes |
 |---|---|---|---|---|
-| HMDA | `application` | 1,537,805 | `application_id` | The 1M+ table. Narrow by design (D10): codes, not text. |
-| HMDA | `application_denial_reason` | 319,827 | (`application_id`, `reason`) | Up to 4 reasons per denied application. |
+| HMDA | `application` | 1,856,124 | `application_id` | The 1M+ table. Narrow by design (D10): codes, not text. |
+| HMDA | `application_denial_reason` | 388,051 | (`application_id`, `reason`) | Up to 4 reasons per denied application. |
 | HMDA | `market_summary` | 107,327 | (`year`, `county_id`, `lender_id`, `loan_purpose`, `loan_type`) | Rebuilt from `application` at each import (D9). |
 | Reference | `lender` | 1,269 | `lender_id` | LEI kept once here; `application` stores the 4-byte id. |
 | Reference | `lender_successor` | 1 | `lender_id` | Mergers, so "What changed?" doesn't report them as exits (D17). |
