@@ -3,10 +3,11 @@
 # and the git hook that shows the project status after every pull.
 # Safe to re-run: it skips whatever is already done.
 #
-#   ./setup.sh                 NJ 2021–2024 (about 660 MB download, then about a minute to load)
+#   ./setup.sh                 NJ 2021–2025 (about 900 MB download)
 #   YEARS=2023 ./setup.sh      one year only, for a quick start
 #   RELOAD=1 ./setup.sh        rebuild the database even if it is already loaded
 #   DATABASE_URL=postgresql://... ./setup.sh   use an existing (e.g. hosted) database instead
+#   PGDATA_DIR=/path/with/unix-permissions PGPORT=55432 ./setup.sh  isolated Linux cluster
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -38,6 +39,27 @@ if ! command -v psql >/dev/null; then
   esac
 fi
 echo "psql: $(psql --version)"
+
+# Optional isolated Debian/Ubuntu cluster, e.g. a benchmark volume on another drive.
+# The directory must be on a filesystem that supports Unix ownership/permissions.
+# Existing default clusters are left alone; heavy data is stored in this directory.
+if [[ -n "${PGDATA_DIR:-}" && -z "${DATABASE_URL:-}" ]]; then
+  command -v pg_createcluster >/dev/null || stop "PGDATA_DIR requires Debian/Ubuntu cluster tools"
+  export PGPORT="${PGPORT:-55432}"
+  export PGHOST=/var/run/postgresql
+  pg_version=$(psql --version | awk '{print $3}' | cut -d. -f1)
+  if [[ ! -f "$PGDATA_DIR/PG_VERSION" ]]; then
+    $SUDO pg_createcluster "$pg_version" mme-benchmark --datadir "$PGDATA_DIR" --port "$PGPORT"
+  else
+    [[ "$(cat "$PGDATA_DIR/PG_VERSION")" == "$pg_version" ]] || stop "PGDATA_DIR version does not match psql"
+    configured_dir=$($SUDO pg_conftool -s "$pg_version" mme-benchmark show data_directory)
+    [[ "$configured_dir" == "$PGDATA_DIR" ]] || stop "existing benchmark cluster points to a different directory"
+    configured_port=$($SUDO pg_conftool -s "$pg_version" mme-benchmark show port)
+    [[ "$configured_port" == "$PGPORT" ]] || stop "existing benchmark cluster uses a different port"
+  fi
+  # WSL-mounted Windows volumes are not necessarily systemd mount units.
+  pg_isready -q || $SUDO pg_ctlcluster --skip-systemctl-redirect "$pg_version" mme-benchmark start
+fi
 
 if [[ -n "${DATABASE_URL:-}" ]]; then
   echo "Using DATABASE_URL; skipping the local server and database steps"

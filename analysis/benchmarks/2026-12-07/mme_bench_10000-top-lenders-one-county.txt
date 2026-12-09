@@ -1,0 +1,40 @@
+Limit  (cost=400.73..400.74 rows=4 width=43) (actual time=0.574..0.575 rows=6.00 loops=1)
+  Buffers: shared hit=135
+  ->  Sort  (cost=400.73..400.74 rows=4 width=43) (actual time=0.573..0.574 rows=6.00 loops=1)
+        Sort Key: (count(*)) DESC, l.name
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=135
+        ->  GroupAggregate  (cost=400.61..400.69 rows=4 width=43) (actual time=0.566..0.569 rows=6.00 loops=1)
+              Group Key: c.county_fips, l.lender_id
+              Buffers: shared hit=135
+              ->  Sort  (cost=400.61..400.62 rows=4 width=35) (actual time=0.563..0.564 rows=6.00 loops=1)
+                    Sort Key: c.county_fips, l.lender_id
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=135
+                    ->  Nested Loop  (cost=0.28..400.57 rows=4 width=35) (actual time=0.480..0.560 rows=6.00 loops=1)
+                          Buffers: shared hit=135
+                          ->  Seq Scan on county c  (cost=0.00..1.26 rows=1 width=8) (actual time=0.004..0.004 rows=1.00 loops=1)
+                                Filter: (county_id = '29'::smallint)
+                                Rows Removed by Filter: 20
+                                Buffers: shared hit=1
+                          ->  Nested Loop  (cost=0.28..399.26 rows=4 width=31) (actual time=0.475..0.555 rows=6.00 loops=1)
+                                Buffers: shared hit=134
+                                ->  Nested Loop Left Join  (cost=0.00..366.07 rows=4 width=10) (actual time=0.469..0.543 rows=6.00 loops=1)
+                                      Join Filter: (s.lender_id = a.lender_id)
+                                      Rows Removed by Join Filter: 6
+                                      Buffers: shared hit=116
+                                      ->  Seq Scan on application a  (cost=0.00..365.00 rows=4 width=6) (actual time=0.464..0.536 rows=6.00 loops=1)
+                                            Filter: ((loan_amount >= 360000) AND (loan_amount <= 440000) AND (year = '2025'::smallint) AND (loan_purpose = '1'::smallint) AND (action_taken = 1) AND (county_id = '29'::smallint))
+                                            Rows Removed by Filter: 9994
+                                            Buffers: shared hit=115
+                                      ->  Materialize  (cost=0.00..1.01 rows=1 width=8) (actual time=0.001..0.001 rows=1.00 loops=6)
+                                            Storage: Memory  Maximum Storage: 17kB
+                                            Buffers: shared hit=1
+                                            ->  Seq Scan on lender_successor s  (cost=0.00..1.01 rows=1 width=8) (actual time=0.002..0.002 rows=1.00 loops=1)
+                                                  Buffers: shared hit=1
+                                ->  Index Scan using lender_pkey on lender l  (cost=0.28..8.29 rows=1 width=29) (actual time=0.002..0.002 rows=1.00 loops=6)
+                                      Index Cond: (lender_id = COALESCE(s.successor_lender_id, a.lender_id))
+                                      Index Searches: 6
+                                      Buffers: shared hit=18
+Planning Time: 0.156 ms
+Execution Time: 0.594 ms

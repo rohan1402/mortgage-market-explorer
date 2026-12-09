@@ -1,0 +1,20 @@
+HashAggregate  (cost=2934.42..2970.97 rows=3655 width=18) (actual time=6.420..6.536 rows=1526.00 loops=1)
+  Group Key: c.county_fips, a.loan_amount
+  Batches: 1  Memory Usage: 217kB
+  Buffers: shared hit=1145
+  ->  Hash Join  (cost=1.47..2907.00 rows=3655 width=10) (actual time=4.157..5.796 rows=4311.00 loops=1)
+        Hash Cond: (a.county_id = c.county_id)
+        Buffers: shared hit=1145
+        ->  Seq Scan on application a  (cost=0.00..2894.00 rows=3655 width=6) (actual time=4.138..5.338 rows=4311.00 loops=1)
+              Filter: ((year = '2025'::smallint) AND (loan_purpose = '1'::smallint) AND (action_taken = 1))
+              Rows Removed by Filter: 95689
+              Buffers: shared hit=1144
+        ->  Hash  (cost=1.21..1.21 rows=21 width=8) (actual time=0.013..0.014 rows=21.00 loops=1)
+              Buckets: 1024  Batches: 1  Memory Usage: 9kB
+              Buffers: shared hit=1
+              ->  Seq Scan on county c  (cost=0.00..1.21 rows=21 width=8) (actual time=0.007..0.008 rows=21.00 loops=1)
+                    Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.113 ms
+Execution Time: 6.601 ms

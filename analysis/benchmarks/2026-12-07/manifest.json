@@ -1,0 +1,226 @@
+{
+  "startedAt": "2026-12-08T01:07:40.362Z",
+  "client": {
+    "node": "v22.21.0",
+    "os": "win32",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400",
+    "logicalCpus": 12,
+    "memoryBytes": 16925499392
+  },
+  "serverVersion": "PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit",
+  "settings": [
+    {
+      "name": "data_directory",
+      "setting": "/mnt/mme-d/mme-benchmark-data/postgres",
+      "unit": null
+    },
+    {
+      "name": "effective_cache_size",
+      "setting": "524288",
+      "unit": "8kB"
+    },
+    {
+      "name": "jit",
+      "setting": "on",
+      "unit": null
+    },
+    {
+      "name": "max_parallel_workers",
+      "setting": "8",
+      "unit": null
+    },
+    {
+      "name": "max_parallel_workers_per_gather",
+      "setting": "2",
+      "unit": null
+    },
+    {
+      "name": "random_page_cost",
+      "setting": "4",
+      "unit": null
+    },
+    {
+      "name": "seq_page_cost",
+      "setting": "1",
+      "unit": null
+    },
+    {
+      "name": "server_version",
+      "setting": "18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+      "unit": null
+    },
+    {
+      "name": "shared_buffers",
+      "setting": "16384",
+      "unit": "8kB"
+    },
+    {
+      "name": "track_io_timing",
+      "setting": "off",
+      "unit": null
+    },
+    {
+      "name": "work_mem",
+      "setting": "4096",
+      "unit": "kB"
+    }
+  ],
+  "methodology": "Nested deterministic MD5 sample of cleaned application IDs; identical reference tables; matching denial child rows; rebuilt summary; VACUUM ANALYZE; one warm-up plus five timed runs per query, serial execution; median execution time excludes planning and network; separate additional text-plan run.",
+  "seed": "mme-scale-v1",
+  "schemaSha256": "5ec3b2fea207c07f7b09897d6894a2d8f4d9b16e692a5b57000e1de5959c379f",
+  "queries": [
+    {
+      "name": "county-stats",
+      "sql": "\nSELECT a.year, a.loan_purpose, c.county_fips,\n       count(*)                                        AS applications,\n       count(*) FILTER (WHERE a.action_taken = 1)      AS loans,\n       count(*) FILTER (WHERE a.action_taken = 3)      AS denied,\n       count(*) FILTER (WHERE a.action_taken IN (1,2,3)) AS decisions\nFROM mme.application a\nJOIN mme.county c ON c.county_id = a.county_id\nWHERE a.action_taken BETWEEN 1 AND 5\n  AND a.loan_purpose IN (1, 2, 31, 32, 4)\nGROUP BY a.year, a.loan_purpose, c.county_fips",
+      "params": [],
+      "sha256": "17f10d3465ee82f41853c81184ea39ad2ffaf64002c972a7a4c989197b43a2ab"
+    },
+    {
+      "name": "amounts",
+      "sql": "\nSELECT c.county_fips, a.loan_amount, count(*) AS n\nFROM mme.application a\nJOIN mme.county c ON c.county_id = a.county_id\nWHERE a.year = $1 AND a.loan_purpose = $2 AND a.action_taken = 1\nGROUP BY c.county_fips, a.loan_amount",
+      "params": [
+        2025,
+        1
+      ],
+      "sha256": "01a960b0783d6ede066b73510a7c2f3fcb81676cf470cd3c994d448fac3cd58e"
+    },
+    {
+      "name": "top-lenders-each-county",
+      "sql": "\nSELECT DISTINCT ON (county_fips) county_fips, name, n\nFROM (\nWITH made AS (\n  SELECT a.county_id, coalesce(s.successor_lender_id, a.lender_id) AS group_id\n  FROM mme.application a\n  LEFT JOIN mme.lender_successor s ON s.lender_id = a.lender_id\n  WHERE a.year = $1 AND a.loan_purpose = $2 AND a.action_taken = 1\n    AND ($3::smallint IS NULL OR a.county_id = $3)\n    AND a.loan_amount BETWEEN $4 AND $5\n)\nSELECT c.county_fips, l.name, count(*) AS n\nFROM made m\nJOIN mme.lender l ON l.lender_id = m.group_id\nJOIN mme.county c ON c.county_id = m.county_id\nGROUP BY c.county_fips, l.lender_id, l.name) g\nORDER BY county_fips, n DESC, name",
+      "params": [
+        2025,
+        1,
+        null,
+        0,
+        2000000000
+      ],
+      "sha256": "324d1223dab1e77d17a83421d18ddf314b3aee16fcf9823ec962ab2ac260d381"
+    },
+    {
+      "name": "top-lenders-one-county",
+      "sql": "\nWITH made AS (\n  SELECT a.county_id, coalesce(s.successor_lender_id, a.lender_id) AS group_id\n  FROM mme.application a\n  LEFT JOIN mme.lender_successor s ON s.lender_id = a.lender_id\n  WHERE a.year = $1 AND a.loan_purpose = $2 AND a.action_taken = 1\n    AND ($3::smallint IS NULL OR a.county_id = $3)\n    AND a.loan_amount BETWEEN $4 AND $5\n)\nSELECT c.county_fips, l.name, count(*) AS n\nFROM made m\nJOIN mme.lender l ON l.lender_id = m.group_id\nJOIN mme.county c ON c.county_id = m.county_id\nGROUP BY c.county_fips, l.lender_id, l.name\nORDER BY n DESC, l.name\nLIMIT 10",
+      "params": [
+        2025,
+        1,
+        29,
+        360000,
+        440000
+      ],
+      "sha256": "1ce2b892db164f61eb138a0e946d7988176edb831907679588f1826ef2a7623f"
+    },
+    {
+      "name": "denial-reasons",
+      "sql": "\nSELECT a.loan_purpose, r.reason, count(*) AS n\nFROM mme.application a\nJOIN mme.application_denial_reason r ON r.application_id = a.application_id\nWHERE a.year = $1 AND a.action_taken = 3 AND a.loan_purpose IN (1, 2, 31, 32, 4)\nGROUP BY a.loan_purpose, r.reason",
+      "params": [
+        2025
+      ],
+      "sha256": "1add9db7ce670b50773213ebb092abb6e494eacd1aa3de5bdbf426258a507a14"
+    },
+    {
+      "name": "denial-reasons-with-reason",
+      "sql": "\nSELECT a.loan_purpose, count(*) AS n\nFROM mme.application a\nWHERE a.year = $1 AND a.action_taken = 3 AND a.loan_purpose IN (1, 2, 31, 32, 4)\n  AND EXISTS (SELECT 1 FROM mme.application_denial_reason r WHERE r.application_id = a.application_id)\nGROUP BY a.loan_purpose",
+      "params": [
+        2025
+      ],
+      "sha256": "54fbc6ea543613f31272ecb81320c96f2d52e02b528c0cf5d67ca44790a07f14"
+    },
+    {
+      "name": "merger",
+      "sql": "\nSELECT s.successor_lender_id AS group_id, n.name AS successor_name, o.name AS predecessor_name,\n       a.year, (a.lender_id = s.lender_id) AS is_predecessor, count(*) AS loans\nFROM mme.lender_successor s\nJOIN mme.lender o ON o.lender_id = s.lender_id\nJOIN mme.lender n ON n.lender_id = s.successor_lender_id\nJOIN mme.application a ON a.lender_id IN (s.lender_id, s.successor_lender_id)\nWHERE a.loan_purpose = $1 AND a.action_taken = 1\nGROUP BY 1, 2, 3, 4, 5\nORDER BY 1, 4",
+      "params": [
+        1
+      ],
+      "sha256": "7d5dd2b45ca2bed20c00ad02816ff6bc3ae3ff4fdaebca91f162a7b255482be9"
+    },
+    {
+      "name": "meta-releases",
+      "sql": "\nSELECT year, rows_read, rows_loaded, to_char(loaded_at, 'YYYY-MM-DD') AS loaded_on\nFROM mme.data_release ORDER BY year",
+      "params": [],
+      "sha256": "329e57e44e8fbb5ff83ddc0e1404ea36627275b60c5067554cb337a28334cf55"
+    },
+    {
+      "name": "meta-neighbors",
+      "sql": "\nSELECT county_fips, neighbor_fips FROM mme.county_adjacency\nWHERE neighbor_fips IN (SELECT county_fips FROM mme.county)",
+      "params": [],
+      "sha256": "71d9a754ccf4c5200704f8427f9ac3b2eaea86a3c8b9d8b6c0a81dd77e41c6e1"
+    }
+  ],
+  "sourceReleases": [
+    {
+      "release_id": 1,
+      "year": 2021,
+      "state_code": "NJ",
+      "source_url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=NJ&years=2021",
+      "rows_read": 707685,
+      "rows_loaded": 626538,
+      "rows_dropped": {
+        "loan_amount missing": 300,
+        "purchased loan (D16)": 78888,
+        "county missing or not NJ": 1959
+      },
+      "load_seconds": "132.0",
+      "loaded_at": "2026-12-08T01:01:24.545Z"
+    },
+    {
+      "release_id": 2,
+      "year": 2022,
+      "state_code": "NJ",
+      "source_url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=NJ&years=2022",
+      "rows_read": 414459,
+      "rows_loaded": 363145,
+      "rows_dropped": {
+        "loan_amount missing": 312,
+        "purchased loan (D16)": 47487,
+        "county missing or not NJ": 3515
+      },
+      "load_seconds": "65.0",
+      "loaded_at": "2026-12-08T01:03:15.359Z"
+    },
+    {
+      "release_id": 3,
+      "year": 2023,
+      "state_code": "NJ",
+      "source_url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=NJ&years=2023",
+      "rows_read": 293775,
+      "rows_loaded": 259961,
+      "rows_dropped": {
+        "loan_amount missing": 162,
+        "purchased loan (D16)": 32075,
+        "county missing or not NJ": 1577
+      },
+      "load_seconds": "45.0",
+      "loaded_at": "2026-12-08T01:04:10.919Z"
+    },
+    {
+      "release_id": 4,
+      "year": 2024,
+      "state_code": "NJ",
+      "source_url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=NJ&years=2024",
+      "rows_read": 323940,
+      "rows_loaded": 288161,
+      "rows_dropped": {
+        "loan_amount missing": 139,
+        "purchased loan (D16)": 33936,
+        "county missing or not NJ": 1704
+      },
+      "load_seconds": "48.0",
+      "loaded_at": "2026-12-08T01:04:59.392Z"
+    },
+    {
+      "release_id": 5,
+      "year": 2025,
+      "state_code": "NJ",
+      "source_url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=NJ&years=2025",
+      "rows_read": 370769,
+      "rows_loaded": 318319,
+      "rows_dropped": {
+        "loan_amount missing": 210,
+        "purchased loan (D16)": 48316,
+        "county missing or not NJ": 3924
+      },
+      "load_seconds": "58.0",
+      "loaded_at": "2026-12-08T01:05:49.122Z"
+    }
+  ],
+  "finishedAt": "2026-12-08T01:08:34.470Z"
+}

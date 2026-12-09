@@ -1,0 +1,48 @@
+Unique  (cost=50212.98..50355.05 rows=200 width=39) (actual time=251.890..252.382 rows=21.00 loops=1)
+  Buffers: shared hit=11538 read=9753 written=156
+  ->  Sort  (cost=50212.98..50284.02 rows=28413 width=39) (actual time=251.888..252.131 rows=5442.00 loops=1)
+        Sort Key: g.county_fips, g.n DESC, g.name
+        Sort Method: quicksort  Memory: 510kB
+        Buffers: shared hit=11538 read=9753 written=156
+        ->  Subquery Scan on g  (cost=47542.98..48111.24 rows=28413 width=39) (actual time=244.114..245.287 rows=5442.00 loops=1)
+              Buffers: shared hit=11538 read=9753 written=156
+              ->  HashAggregate  (cost=47542.98..47827.11 rows=28413 width=43) (actual time=244.112..244.920 rows=5442.00 loops=1)
+                    Group Key: c.county_fips, l.lender_id
+                    Batches: 1  Memory Usage: 1049kB
+                    Buffers: shared hit=11538 read=9753 written=156
+                    ->  Gather  (cost=1054.94..47011.42 rows=70874 width=35) (actual time=211.413..233.712 rows=80621.00 loops=1)
+                          Workers Planned: 2
+                          Workers Launched: 2
+                          Buffers: shared hit=11538 read=9753 written=156
+                          ->  Hash Join  (cost=54.94..38924.02 rows=29531 width=35) (actual time=188.102..207.461 rows=26873.67 loops=3)
+                                Hash Cond: (a.county_id = c.county_id)
+                                Buffers: shared hit=11538 read=9753 written=156
+                                ->  Hash Join  (cost=53.47..38829.39 rows=29531 width=31) (actual time=187.694..203.818 rows=26873.67 loops=3)
+                                      Hash Cond: (COALESCE(s.successor_lender_id, a.lender_id) = l.lender_id)
+                                      Buffers: shared hit=11535 read=9753 written=156
+                                      ->  Hash Left Join  (cost=1.02..38699.18 rows=29531 width=10) (actual time=187.224..199.741 rows=26873.67 loops=3)
+                                            Hash Cond: (a.lender_id = s.lender_id)
+                                            Buffers: shared hit=11469 read=9753 written=156
+                                            ->  Parallel Seq Scan on application a  (cost=0.00..38620.16 rows=29531 width=6) (actual time=186.881..197.015 rows=26873.67 loops=3)
+                                                  Filter: ((loan_amount >= 0) AND (loan_amount <= 2000000000) AND (year = '2025'::smallint) AND (loan_purpose = '1'::smallint) AND (action_taken = 1))
+                                                  Rows Removed by Filter: 591834
+                                                  Buffers: shared hit=11466 read=9753 written=156
+                                            ->  Hash  (cost=1.01..1.01 rows=1 width=8) (actual time=0.329..0.329 rows=1.00 loops=3)
+                                                  Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                  Buffers: shared hit=3
+                                                  ->  Seq Scan on lender_successor s  (cost=0.00..1.01 rows=1 width=8) (actual time=0.323..0.324 rows=1.00 loops=3)
+                                                        Buffers: shared hit=3
+                                      ->  Hash  (cost=35.53..35.53 rows=1353 width=29) (actual time=0.454..0.454 rows=1353.00 loops=3)
+                                            Buckets: 2048  Batches: 1  Memory Usage: 99kB
+                                            Buffers: shared hit=66
+                                            ->  Seq Scan on lender l  (cost=0.00..35.53 rows=1353 width=29) (actual time=0.202..0.284 rows=1353.00 loops=3)
+                                                  Buffers: shared hit=66
+                                ->  Hash  (cost=1.21..1.21 rows=21 width=8) (actual time=0.390..0.390 rows=21.00 loops=3)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=3
+                                      ->  Seq Scan on county c  (cost=0.00..1.21 rows=21 width=8) (actual time=0.377..0.379 rows=21.00 loops=3)
+                                            Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.256 ms
+Execution Time: 252.457 ms

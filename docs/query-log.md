@@ -101,7 +101,7 @@ WITH yearly AS (
 | 1.54M (1,537,805) | B + index on (`loan_purpose`, `county_id`, `year`) | Parallel Seq Scan; the index is not used | 96 |
 | 1.54M (1,537,805) | B + covering index on (`loan_purpose`, `county_id`, `year`) INCLUDE (`action_taken`) | Parallel Index Only Scan, Heap Fetches 0 (after VACUUM) | 57 |
 
-- **How it was timed (10/18):** PostgreSQL 16, each load built with `etl/load.sh` (`SAMPLE=10000`, `SAMPLE=100000`, full). Each time is the median "Execution Time" of 7 `EXPLAIN ANALYZE` runs after one warm-up run. The two index rows were timed with the index created, then dropped again; neither index is in `db/schema.sql`.
+- **How it was timed (10/18):** PostgreSQL 16, each load built with `etl/load.sh` (approximately 10k and 100k sampled loads, then full; the current loader takes fractions, not row counts). Each time is the median "Execution Time" of 7 `EXPLAIN ANALYZE` runs after one warm-up run. The two index rows were timed with the index created, then dropped again; neither index is in `db/schema.sql`.
 - **What we learned:**
   - The summary table (A) is faster at every size, and the gap grows with the data: about 2x at 10k, 3x at 100k and 4.5x at 1.54M rows. This is the evidence for D9 (`decisions.md`).
   - The plain index is not used. Home purchases (`loan_purpose = 1`) are 38% of all rows, so Postgres reads the whole table anyway (96 ms, same as no index).
@@ -197,7 +197,33 @@ WHERE a.loan_purpose = $1 AND a.action_taken = 1
 GROUP BY 1, 2, 3, 4, 5, 6
 ORDER BY 1, 5;
 ```
-- The slowest query (139 ms): the `IN (…)` join condition is checked against every home purchase row. An index on `application (lender_id)` would turn it into two index lookups, but it would cost about 40 MB for a screen that is cached for a day, so we left it out.
+- The merger query (139 ms; county-stats was slower at 183 ms in this run): the `IN (…)` join condition is checked against every home purchase row. An index on `application (lender_id)` would turn it into two index lookups, but it would cost about 40 MB for a screen that is cached for a day, so we left it out.
 - 12/8: added `merged_on` (the merger date from `lender_successor`, one value per group) so the chart can mark when the merger happened. It adds one more grouping column on 2 to 3 rows per year; the plan is the same.
 
 - **On Supabase (free tier), first call from Vercel:** 0.4–5 s per endpoint before caching; later calls are served from Vercel's edge cache in 0.2–0.4 s (checked 12/5).
+
+
+## Current API queries at exact scales (12/7)
+
+The shipped SQL was measured on PostgreSQL 18.7 / Ubuntu WSL2, D: drvfs storage, after a fresh five-year load. Exact nested cleaned-record samples contain 10,000 and 100,000 applications; the full database contains 1,856,124. No analytical index was added. All nine statements from the six API endpoints were run serially after VACUUM ANALYZE, with one warm-up and five measured runs; medians exclude planning and network time.
+
+[Complete results](../analysis/benchmarks/2026-12-07/results.md) · [Reproduction instructions](../analysis/benchmarks/README.md) · [SQL, parameters and settings](../analysis/benchmarks/2026-12-07/manifest.json) · [Slowest full-scale plan](../analysis/benchmarks/2026-12-07/mme-county-stats.txt).
+
+| Statement | 10,000 | 100,000 | 1,856,124 |
+|---|---:|---:|---:|
+| county-stats | 3.527 ms | 32.627 ms | 357.896 ms |
+| amounts | 0.739 ms | 6.789 ms | 238.268 ms |
+| top-lenders-each-county | 1.276 ms | 9.685 ms | 257.312 ms |
+| top-lenders-one-county | 0.566 ms | 17.448 ms | 241.576 ms |
+| denial-reasons | 0.825 ms | 7.734 ms | 199.797 ms |
+| denial-reasons-with-reason | 0.767 ms | 7.953 ms | 205.033 ms |
+| merger | 1.161 ms | 6.959 ms | 189.227 ms |
+| meta-releases | 0.014 ms | 0.015 ms | 0.015 ms |
+| meta-neighbors | 0.062 ms | 0.032 ms | 0.033 ms |
+
+County-stats is the slowest by median. The median full-scale plan records two workers, 525 output groups, 6,153 shared hits, 15,097 shared reads, and no temporary blocks written. Parallel scanning, partial aggregation and finalization replace the small-scale serial aggregate. Shared-buffer reads may hit the OS cache; they are not proof of physical disk reads. Historical PostgreSQL 16 results above remain separate experiments, not a baseline for attributing this machine's slower times to a code change.
+
+
+### Version note (12/9)
+
+The December 7 raw benchmark artifacts preserve the SQL tested then. The merger API now also returns `merged_on` from `effective_date`, with adjusted GROUP BY/ORDER BY positions for the marker. Its December 7 timing is not a remeasurement of this revision. The other eight statement hashes match; 3D maps reuse the existing aggregates.

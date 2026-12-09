@@ -1,0 +1,31 @@
+GroupAggregate  (cost=2994.10..2996.08 rows=66 width=65) (actual time=7.008..7.030 rows=8.00 loops=1)
+  Group Key: s.successor_lender_id, a.year, n.name, o.name, ((a.lender_id = s.lender_id))
+  Buffers: shared hit=1151
+  ->  Sort  (cost=2994.10..2994.26 rows=66 width=57) (actual time=7.000..7.007 rows=180.00 loops=1)
+        Sort Key: s.successor_lender_id, a.year, n.name, o.name, ((a.lender_id = s.lender_id))
+        Sort Method: quicksort  Memory: 34kB
+        Buffers: shared hit=1151
+        ->  Nested Loop  (cost=0.56..2992.10 rows=66 width=57) (actual time=0.557..6.944 rows=180.00 loops=1)
+              Join Filter: ((a.lender_id = s.lender_id) OR (a.lender_id = s.successor_lender_id))
+              Rows Removed by Join Filter: 25264
+              Buffers: shared hit=1151
+              ->  Nested Loop  (cost=0.56..17.62 rows=1 width=58) (actual time=0.015..0.017 rows=1.00 loops=1)
+                    Buffers: shared hit=7
+                    ->  Nested Loop  (cost=0.28..9.32 rows=1 width=33) (actual time=0.012..0.013 rows=1.00 loops=1)
+                          Buffers: shared hit=4
+                          ->  Seq Scan on lender_successor s  (cost=0.00..1.01 rows=1 width=8) (actual time=0.003..0.004 rows=1.00 loops=1)
+                                Buffers: shared hit=1
+                          ->  Index Scan using lender_pkey on lender o  (cost=0.28..8.29 rows=1 width=29) (actual time=0.007..0.007 rows=1.00 loops=1)
+                                Index Cond: (lender_id = s.lender_id)
+                                Index Searches: 1
+                                Buffers: shared hit=3
+                    ->  Index Scan using lender_pkey on lender n  (cost=0.28..8.29 rows=1 width=29) (actual time=0.002..0.003 rows=1.00 loops=1)
+                          Index Cond: (lender_id = s.successor_lender_id)
+                          Index Searches: 1
+                          Buffers: shared hit=3
+              ->  Seq Scan on application a  (cost=0.00..2644.00 rows=22021 width=6) (actual time=0.003..5.923 rows=25444.00 loops=1)
+                    Filter: ((loan_purpose = '1'::smallint) AND (action_taken = 1))
+                    Rows Removed by Filter: 74556
+                    Buffers: shared hit=1144
+Planning Time: 0.157 ms
+Execution Time: 7.051 ms

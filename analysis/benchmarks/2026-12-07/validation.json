@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-08T01:09:28.263Z",
+  "nestedSample": true,
+  "databases": [
+    {
+      "database": "mme_bench_10000",
+      "applications": 10000,
+      "reasons": 2079,
+      "summary_applications": 10000,
+      "orphan_reasons": 0
+    },
+    {
+      "database": "mme_bench_100000",
+      "applications": 100000,
+      "reasons": 20766,
+      "summary_applications": 100000,
+      "orphan_reasons": 0
+    },
+    {
+      "database": "mme",
+      "applications": 1856124,
+      "reasons": 388051,
+      "summary_applications": 1856124,
+      "orphan_reasons": 0
+    }
+  ]
+}

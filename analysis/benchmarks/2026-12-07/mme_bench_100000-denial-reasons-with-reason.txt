@@ -1,0 +1,23 @@
+GroupAggregate  (cost=3718.48..3722.10 rows=6 width=10) (actual time=7.520..7.692 rows=5.00 loops=1)
+  Group Key: a.loan_purpose
+  Buffers: shared hit=1236
+  ->  Sort  (cost=3718.48..3719.67 rows=475 width=2) (actual time=7.480..7.562 rows=2948.00 loops=1)
+        Sort Key: a.loan_purpose
+        Sort Method: quicksort  Memory: 97kB
+        Buffers: shared hit=1236
+        ->  Hash Right Semi Join  (cost=3304.29..3697.36 rows=475 width=2) (actual time=6.931..7.348 rows=2948.00 loops=1)
+              Hash Cond: (r.application_id = a.application_id)
+              Buffers: shared hit=1236
+              ->  Seq Scan on application_denial_reason r  (cost=0.00..299.66 rows=20766 width=4) (actual time=0.002..0.646 rows=20766.00 loops=1)
+                    Buffers: shared hit=92
+              ->  Hash  (cost=3269.00..3269.00 rows=2823 width=6) (actual time=5.549..5.550 rows=2975.00 loops=1)
+                    Buckets: 4096  Batches: 1  Memory Usage: 149kB
+                    Buffers: shared hit=1144
+                    ->  Seq Scan on application a  (cost=0.00..3269.00 rows=2823 width=6) (actual time=4.283..5.330 rows=2975.00 loops=1)
+                          Filter: ((year = '2025'::smallint) AND (action_taken = 3) AND (loan_purpose = ANY ('{1,2,31,32,4}'::integer[])))
+                          Rows Removed by Filter: 97025
+                          Buffers: shared hit=1144
+Planning:
+  Buffers: shared hit=12
+Planning Time: 0.129 ms
+Execution Time: 7.707 ms
