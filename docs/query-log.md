@@ -187,15 +187,17 @@ GROUP BY a.loan_purpose;
 ### Q-14 — Loans made by merged lenders, per year
 ```sql
 SELECT s.successor_lender_id AS group_id, n.name AS successor_name, o.name AS predecessor_name,
-       a.year, (a.lender_id = s.lender_id) AS is_predecessor, count(*) AS loans
+       to_char(s.effective_date, 'YYYY-MM-DD') AS merged_on, a.year,
+       (a.lender_id = s.lender_id) AS is_predecessor, count(*) AS loans
 FROM mme.lender_successor s
 JOIN mme.lender o ON o.lender_id = s.lender_id
 JOIN mme.lender n ON n.lender_id = s.successor_lender_id
 JOIN mme.application a ON a.lender_id IN (s.lender_id, s.successor_lender_id)
 WHERE a.loan_purpose = $1 AND a.action_taken = 1
-GROUP BY 1, 2, 3, 4, 5
-ORDER BY 1, 4;
+GROUP BY 1, 2, 3, 4, 5, 6
+ORDER BY 1, 5;
 ```
 - The slowest query (139 ms): the `IN (…)` join condition is checked against every home purchase row. An index on `application (lender_id)` would turn it into two index lookups, but it would cost about 40 MB for a screen that is cached for a day, so we left it out.
+- 12/8: added `merged_on` (the merger date from `lender_successor`, one value per group) so the chart can mark when the merger happened. It adds one more grouping column on 2 to 3 rows per year; the plan is the same.
 
 - **On Supabase (free tier), first call from Vercel:** 0.4–5 s per endpoint before caching; later calls are served from Vercel's edge cache in 0.2–0.4 s (checked 12/5).
