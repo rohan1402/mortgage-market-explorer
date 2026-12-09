@@ -148,7 +148,9 @@ Click **Apply**. The screen reloads with the new settings and the URL updates, s
 1. Click **What changed from 2021 to 2025?** on the start page, or the **What changed?** tab.
 2. The screen shows four cards for the loan purpose set in Filters (default: home purchase). The big numbers count up when the page opens. The year set in Filters is highlighted in each chart.
 
-![What changed?](images/guide/10-what-changed.png)
+![What changed?, top two cards](images/guide/10-what-changed.png)
+
+![What changed?, bottom two cards](images/guide/10b-what-changed-bottom.png)
 
 3. Read the four cards:
 
@@ -156,14 +158,14 @@ Click **Apply**. The screen reloads with the new settings and the URL updates, s
 |---|---|---|
 | **How application activity changed** | % change in applications, 2021 to 2025 (home purchase: -35.4%, 188,123 to 121,526) | applications per year |
 | **The longer lending trend** | % change in loans made, 2021 to 2025 (-38.7%, 131,573 to 80,621) | loans made per year |
-| **The county that fell the most** | that county's % change in loans made (Hunterdon, -46.9%, 2,292 to 1,218) | the three counties that fell most and the three that fell least (or rose), with their % change |
-| **Follow the lender group through a merger** | combined 2025 originations of a merged lender pair (Lakeland Bank / Provident Bank: 352) | predecessor (light blue) and successor (dark blue) per year, with a marker on the year the merger happened; after it the predecessor's bar drops to 0 |
+| **The county that fell the most** | that county's % change in loans made (Hunterdon, -46.9%, 2,292 to 1,218) | **Dropped the most** (Hunterdon, Cape May, Union) and **Held up best** (Salem, Cumberland, Mercer), with their % change |
+| **Follow the lender group through a merger** | combined 2025 originations of a merged lender pair (Lakeland Bank / Provident Bank: 352) | predecessor (light blue) and successor (dark blue) per year, with a dashed "Merged, May 2024" marker; after it only the successor's bar appears |
 
 **How to read it**
 
 - *Applications* include approved, denied, withdrawn and incomplete files; preapprovals are excluded. *Loans made* means the loan closed.
 - In the county card, only counties with at least the minimum sample size of loans in both 2021 and 2025 appear.
-- The merger card exists because lenders change names and merge. The database links a predecessor to its successor so the pair is counted as one lender group. In the example, Lakeland Bank reports 0 loans in 2024 and 2025 because its lending now appears under Provident Bank.
+- The merger card exists because lenders change names and merge. The database links a predecessor to its successor so the pair is counted as one lender group. In the example, Lakeland Bank merged into Provident Bank in May 2024, so from 2024 its lending appears under Provident Bank.
 - Change the **Loan purpose** filter to see the same four cards for refinance or home improvement; the picture is very different from home purchase.
 
 ---
