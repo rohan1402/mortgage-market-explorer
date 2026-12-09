@@ -2,7 +2,7 @@
 
 **App:** https://mortgage-market-explorer.vercel.app
 **Data:** Public HMDA data (FFIEC Data Browser), New Jersey, 2021 to 2025. Loaded 2026-12-05.
-**Screenshots:** taken 2026-12-06, before the 3D map update of 2026-12-08. Layout and colors differ slightly from the live site; the steps and numbers are the same.
+**Screenshots:** taken 2026-12-08 on the live site.
 **Author:** Juhun Kim (STATS 694, Fall 2026)
 
 This guide walks a first-time user through every screen of the app: what to click, what appears, and how to read the result.
@@ -119,20 +119,23 @@ Click **Apply**. The screen reloads with the new settings and the URL updates, s
    - **Sentence.** "Essex turned down 14.1% of home purchase applications in 2025. Next door it was 11.5%, and across New Jersey 10.8%." Three numbers: the county, its neighbors pooled, the whole state.
    - **Bar list.** The pinned county in dark, each bordering county, then **All of New Jersey** in grey.
    - **Loans made in 2025** and **Most home purchase loans** (the top lender in that county).
-6. Move around in three ways: click a neighbor's bar ("Click a neighbor to move to it"), click another county on the map, or pick from the **Or choose from the list** dropdown. **Clear** unpins.
+6. Move around in three ways: click a neighbor's bar ("Click a neighbor to move to it"), click another county on the map, or pick from the **Or choose from the list** dropdown. **Clear** unpins the county; **Show all of New Jersey** (top left of the map) zooms back out. The big year in the map's corner is the year being shown.
+7. Switch the measure while a county is pinned. The panel, the map colors and the legend change together.
 
-![Bergen pinned, denials](images/guide/06-map-bergen-denials.png)
+![Essex pinned, typical loan](images/guide/06-map-essex-typical-loan.png)
 
-7. Switch the measure while a county is pinned. The panel and the map legend change together.
+   With **Typical loan**, the sentence reads "A typical home purchase loan in Essex was $575,000 in 2025. Next door it was $545,000, and across New Jersey $435,000." The bar list shows the median loan amount for Essex and each neighbor.
 
-![Bergen pinned, change since 2024](images/guide/07-map-bergen-change.png)
+![Essex pinned, change since 2024](images/guide/07-map-essex-change.png)
+
+   With **Change since 2024**, the sentence reads "Essex made 5,306 loans in 2025, -1.6% from 2024. Next door the change was -0.5%, and across New Jersey +1.4%."
 
 **How to read it**
 
 - Map color uses five bins; the legend under the map gives the ranges for the current measure and year. Height is always loans made, whatever measure is selected.
 - "Next door" is one pooled number for all counties that share a border with the pinned one, not an average of their rates.
 - Counties with fewer than the minimum sample size (30) applications are drawn but not ranked.
-- In the **Change since 2024** view, bar length shows the size of the change; the sign is in the number (Hudson -4.7% has the longest bar).
+- In the **Change since 2024** view, bar length shows the size of the change; the sign is in the number.
 
 ---
 
