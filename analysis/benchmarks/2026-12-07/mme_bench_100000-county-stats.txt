@@ -1,0 +1,33 @@
+Finalize GroupAggregate  (cost=5157.86..5304.97 rows=630 width=42) (actual time=27.827..30.631 rows=525.00 loops=1)
+  Group Key: a.year, a.loan_purpose, c.county_fips
+  Buffers: shared hit=1160
+  ->  Gather Merge  (cost=5157.86..5279.93 rows=1071 width=42) (actual time=27.818..30.399 rows=945.00 loops=1)
+        Workers Planned: 1
+        Workers Launched: 1
+        Buffers: shared hit=1160
+        ->  Sort  (cost=4157.85..4159.43 rows=630 width=42) (actual time=19.932..19.959 rows=472.50 loops=2)
+              Sort Key: a.year, a.loan_purpose, c.county_fips
+              Sort Method: quicksort  Memory: 57kB
+              Buffers: shared hit=1160
+              Worker 0:  Sort Method: quicksort  Memory: 51kB
+              ->  Partial HashAggregate  (cost=4122.26..4128.56 rows=630 width=42) (actual time=19.511..19.611 rows=472.50 loops=2)
+                    Group Key: a.year, a.loan_purpose, c.county_fips
+                    Batches: 1  Memory Usage: 105kB
+                    Buffers: shared hit=1146
+                    Worker 0:  Batches: 1  Memory Usage: 105kB
+                    ->  Hash Join  (cost=1.47..2580.73 rows=58725 width=12) (actual time=0.223..11.535 rows=49922.50 loops=2)
+                          Hash Cond: (a.county_id = c.county_id)
+                          Buffers: shared hit=1146
+                          ->  Parallel Seq Scan on application a  (cost=0.00..2394.00 rows=58725 width=8) (actual time=0.011..6.225 rows=49922.50 loops=2)
+                                Filter: ((action_taken >= 1) AND (action_taken <= 5) AND (loan_purpose = ANY ('{1,2,31,32,4}'::integer[])))
+                                Rows Removed by Filter: 78
+                                Buffers: shared hit=1144
+                          ->  Hash  (cost=1.21..1.21 rows=21 width=8) (actual time=0.204..0.205 rows=21.00 loops=2)
+                                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                Buffers: shared hit=2
+                                ->  Seq Scan on county c  (cost=0.00..1.21 rows=21 width=8) (actual time=0.190..0.192 rows=21.00 loops=2)
+                                      Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.238 ms
+Execution Time: 30.707 ms

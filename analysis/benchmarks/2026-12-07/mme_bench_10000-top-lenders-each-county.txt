@@ -1,0 +1,44 @@
+Unique  (cost=417.05..418.96 rows=200 width=39) (actual time=1.260..1.290 rows=21.00 loops=1)
+  Buffers: shared hit=131
+  ->  Sort  (cost=417.05..418.00 rows=382 width=39) (actual time=1.259..1.271 rows=360.00 loops=1)
+        Sort Key: g.county_fips, g.n DESC, g.name
+        Sort Method: quicksort  Memory: 46kB
+        Buffers: shared hit=131
+        ->  Subquery Scan on g  (cost=393.02..400.66 rows=382 width=39) (actual time=1.007..1.070 rows=360.00 loops=1)
+              Buffers: shared hit=131
+              ->  HashAggregate  (cost=393.02..396.84 rows=382 width=43) (actual time=1.007..1.036 rows=360.00 loops=1)
+                    Group Key: c.county_fips, l.lender_id
+                    Batches: 1  Memory Usage: 72kB
+                    Buffers: shared hit=131
+                    ->  Hash Join  (cost=46.94..390.16 rows=382 width=35) (actual time=0.679..0.931 rows=462.00 loops=1)
+                          Hash Cond: (a.county_id = c.county_id)
+                          Buffers: shared hit=131
+                          ->  Hash Join  (cost=45.47..387.48 rows=382 width=31) (actual time=0.670..0.880 rows=462.00 loops=1)
+                                Hash Cond: (COALESCE(s.successor_lender_id, a.lender_id) = l.lender_id)
+                                Buffers: shared hit=130
+                                ->  Hash Left Join  (cost=1.02..342.04 rows=382 width=10) (actual time=0.477..0.636 rows=462.00 loops=1)
+                                      Hash Cond: (a.lender_id = s.lender_id)
+                                      Buffers: shared hit=116
+                                      ->  Seq Scan on application a  (cost=0.00..340.00 rows=382 width=6) (actual time=0.472..0.597 rows=462.00 loops=1)
+                                            Filter: ((loan_amount >= 0) AND (loan_amount <= 2000000000) AND (year = '2025'::smallint) AND (loan_purpose = '1'::smallint) AND (action_taken = 1))
+                                            Rows Removed by Filter: 9538
+                                            Buffers: shared hit=115
+                                      ->  Hash  (cost=1.01..1.01 rows=1 width=8) (actual time=0.004..0.004 rows=1.00 loops=1)
+                                            Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                            Buffers: shared hit=1
+                                            ->  Seq Scan on lender_successor s  (cost=0.00..1.01 rows=1 width=8) (actual time=0.002..0.003 rows=1.00 loops=1)
+                                                  Buffers: shared hit=1
+                                ->  Hash  (cost=27.53..27.53 rows=1353 width=29) (actual time=0.191..0.191 rows=1353.00 loops=1)
+                                      Buckets: 2048  Batches: 1  Memory Usage: 99kB
+                                      Buffers: shared hit=14
+                                      ->  Seq Scan on lender l  (cost=0.00..27.53 rows=1353 width=29) (actual time=0.001..0.066 rows=1353.00 loops=1)
+                                            Buffers: shared hit=14
+                          ->  Hash  (cost=1.21..1.21 rows=21 width=8) (actual time=0.007..0.007 rows=21.00 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on county c  (cost=0.00..1.21 rows=21 width=8) (actual time=0.003..0.004 rows=21.00 loops=1)
+                                      Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.165 ms
+Execution Time: 1.312 ms

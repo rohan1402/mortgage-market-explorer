@@ -1,0 +1,43 @@
+GroupAggregate  (cost=37033.96..37069.48 rows=1184 width=65) (actual time=188.631..191.284 rows=8.00 loops=1)
+  Group Key: s.successor_lender_id, a.year, n.name, o.name, ((a.lender_id = s.lender_id))
+  Buffers: shared hit=15167 read=6069
+  ->  Sort  (cost=37033.96..37036.92 rows=1184 width=57) (actual time=188.605..190.943 rows=3192.00 loops=1)
+        Sort Key: s.successor_lender_id, a.year, n.name, o.name, ((a.lender_id = s.lender_id))
+        Sort Method: quicksort  Memory: 271kB
+        Buffers: shared hit=15167 read=6069
+        ->  Nested Loop  (cost=1000.57..36973.52 rows=1184 width=57) (actual time=43.955..189.447 rows=3192.00 loops=1)
+              Buffers: shared hit=15167 read=6069
+              ->  Gather  (cost=1000.28..36924.40 rows=1184 width=39) (actual time=43.888..188.182 rows=3192.00 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=15164 read=6069
+                    ->  Nested Loop  (cost=0.28..35806.00 rows=493 width=39) (actual time=23.657..161.551 rows=1064.00 loops=3)
+                          Join Filter: ((a.lender_id = s.lender_id) OR (a.lender_id = s.successor_lender_id))
+                          Rows Removed by Join Filter: 156383
+                          Buffers: shared hit=15164 read=6069
+                          ->  Parallel Seq Scan on application a  (cost=0.00..32819.78 rows=170109 width=6) (actual time=0.982..125.224 rows=157447.33 loops=3)
+                                Filter: ((loan_purpose = '1'::smallint) AND (action_taken = 1))
+                                Rows Removed by Filter: 461261
+                                Buffers: shared hit=15150 read=6069
+                          ->  Materialize  (cost=0.28..9.32 rows=1 width=33) (actual time=0.000..0.000 rows=1.00 loops=472342)
+                                Storage: Memory  Maximum Storage: 17kB
+                                Buffers: shared hit=14
+                                ->  Nested Loop  (cost=0.28..9.32 rows=1 width=33) (actual time=0.495..0.497 rows=1.00 loops=3)
+                                      Buffers: shared hit=14
+                                      ->  Seq Scan on lender_successor s  (cost=0.00..1.01 rows=1 width=8) (actual time=0.460..0.460 rows=1.00 loops=3)
+                                            Buffers: shared hit=3
+                                      ->  Index Scan using lender_pkey on lender o  (cost=0.28..8.29 rows=1 width=29) (actual time=0.029..0.029 rows=1.00 loops=3)
+                                            Index Cond: (lender_id = s.lender_id)
+                                            Index Searches: 3
+                                            Buffers: shared hit=11
+              ->  Memoize  (cost=0.29..8.30 rows=1 width=29) (actual time=0.000..0.000 rows=1.00 loops=3192)
+                    Cache Key: s.successor_lender_id
+                    Cache Mode: logical
+                    Hits: 3191  Misses: 1  Evictions: 0  Overflows: 0  Memory Usage: 1kB
+                    Buffers: shared hit=3
+                    ->  Index Scan using lender_pkey on lender n  (cost=0.28..8.29 rows=1 width=29) (actual time=0.054..0.055 rows=1.00 loops=1)
+                          Index Cond: (lender_id = s.successor_lender_id)
+                          Index Searches: 1
+                          Buffers: shared hit=3
+Planning Time: 0.232 ms
+Execution Time: 191.324 ms

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mortgage Market Explorer — Final Report</title><style>
+:root{--ink:#142e36;--teal:#126a70;--muted:#536871;--line:#d9e3e5;--paper:#fff;--back:#eef3f3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--back);color:var(--ink);font:16px/1.75 'Segoe UI',Arial,sans-serif}
+a{color:#096b76;text-underline-offset:3px;overflow-wrap:anywhere}button{font:inherit;cursor:pointer;border:0;border-radius:8px;background:var(--teal);color:white;padding:10px 18px}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d48b28;outline-offset:3px}
+.bar{background:#142e36;color:white;padding:13px 4vw;display:flex;justify-content:space-between;align-items:center;gap:18px}.bar a{color:#d5eff0}.bar button{background:#e2f0ee;color:#142e36}
+.layout{max-width:1320px;margin:34px auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:30px;padding:0 28px}aside{align-self:start;position:sticky;top:24px;font-size:14px}aside a{display:block;padding:9px 10px;border-left:2px solid var(--line);text-decoration:none;line-height:1.45;margin:5px 0}aside a:hover{background:#dce9e8}aside .small{font-size:12px;color:var(--muted)}
+main{background:white;border:1px solid var(--line);border-radius:14px;padding:48px 54px;min-width:0}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:var(--teal)}h1{font:700 43px/1.1 Georgia,serif;letter-spacing:-1px;margin:15px 0}h2{font:700 28px/1.25 Georgia,serif;margin:46px 0 18px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:24px}h3{font-size:19px;line-height:1.4;margin:28px 0 12px}p{margin:0 0 18px}li{margin:8px 0}.meta{color:var(--muted);font-size:14px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:28px 0}.metric{padding:18px 14px;background:#edf5f3;border-radius:8px}.metric strong{font-size:25px;display:block;line-height:1.25}.metric span{font-size:12px;color:var(--muted)}blockquote{margin:24px 0;border-left:4px solid var(--teal);background:#f2f7f7;padding:16px 20px;font-size:14px}blockquote p:last-child{margin:0}
+.table-scroll{overflow-x:auto;margin:22px 0}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.55}th{text-align:left;background:#e8f0f0;font-weight:650}th,td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:nth-child(even){background:#f8faf9}code{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#eff3f4;padding:18px;border-radius:8px}.footer{font-size:12px;color:var(--muted);margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+.publish{max-width:1080px;margin:26px auto;padding:26px;background:#fff;border:1px solid var(--line);border-radius:12px}.publish h1{font-size:30px}.publish label{display:block;font-size:14px;font-weight:600;margin-top:15px}.publish input{width:100%;padding:9px;border:1px solid #a7b9bd;border-radius:5px;font:14px 'Segoe UI',sans-serif}.publish textarea{width:100%;height:240px;font:12px/1.5 Consolas,monospace;padding:12px}.publish ol{padding-left:24px}.notice{background:#fff4dd;border-left:4px solid #bd7c1b;padding:12px 16px;font-size:14px}.preview{max-width:1080px;margin:26px auto;background:#fff;padding:32px;border:1px solid var(--line);border-radius:12px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}.status{font-size:14px;color:#126a70}
+@media(max-width:900px){.layout{display:block;padding:0 14px;margin:18px auto}aside{position:static;margin-bottom:20px}aside nav{display:flex;flex-wrap:wrap;gap:4px}aside a{font-size:12px;padding:5px}main{padding:28px 24px}h1{font-size:34px}.publish,.preview{margin:14px;padding:20px}}
+@media(max-width:480px){body{font-size:15px}main{padding:24px 18px}.metrics{grid-template-columns:1fr}.metric{padding:12px 16px}.metric strong{font-size:23px}h1{font-size:31px}h2{font-size:25px}.bar{font-size:13px}.bar button{padding:8px 12px}}
+@media print{@page{size:A4;margin:18mm 16mm}body{background:white;color:#111;font-size:10.5pt;line-height:1.5}.bar,aside,.publish,.no-print{display:none!important}.layout{display:block;margin:0;padding:0;max-width:none}main,.preview{margin:0;padding:0;border:0;border-radius:0;max-width:none}.table-scroll{overflow:visible}h1{font-size:28pt}h2{font-size:18pt;break-after:avoid}h3{break-after:avoid}table{font-size:8.5pt}tr,blockquote,.metric{break-inside:avoid}thead{display:table-header-group}a{color:#183d44}p{orphans:3;widows:3}.metrics{display:grid;grid-template-columns:repeat(3,1fr)}.footer{font-size:8pt}}
+</style></head><body><div class="bar"><span>MME / FINAL REPORT</span><button onclick="window.print()">Print / Save as PDF</button></div><div class="layout"><aside><div class="eyebrow">Contents</div><nav><a href="#1-value-proposition">1. Value proposition</a><a href="#2-working-with-the-data">2. Working with the data</a><a href="#3-behavior-at-scale">3. Behavior at scale</a><a href="#4-engineering-difficulties">4. Engineering difficulties</a><a href="#5-sustainability">5. Sustainability</a><a href="#6-given-more-time">6. Given more time</a><a href="#appendix-a-measurement-evidence-and-reproduction">Appendix A. Measurement evidence and reproduction</a><a href="#appendix-b-recreating-and-reviewing-the-codebase">Appendix B. Recreating and reviewing the codebase</a></nav><p class="small">Reading edition · December 9, 2026<br>Supporting links point to the submitted GitHub repository; publish the new files before distributing those links.</p></aside><main><header><div class="eyebrow">Final report · Fall 2026</div><h1>Mortgage Market<br>Explorer</h1><p class="meta">Data Management for Advanced Data Science Applications<br>Alex Goferman · Rohan Pant · Junemo Moon · Juhun Kim</p><p>Four guided investigations. Five years of New Jersey mortgage records. A measured account of what we built and how it behaves at scale.</p><div class="metrics"><div class="metric"><strong>1,856,124</strong><span>cleaned application records</span></div><div class="metric"><strong>3 scales</strong><span>10k · 100k · full dataset</span></div><div class="metric"><strong>135 plans</strong><span>9 SQL statements × 3 scales × 5 runs</span></div></div><blockquote><p><strong>Evidence:</strong> current API queries measured December 7, 2026 on PostgreSQL 18.7 / Ubuntu WSL2. Historical PostgreSQL 16 experiments are labeled separately. This reading edition was prepared December 9 from the report source.</p></blockquote></header><h2 id="1-value-proposition">1. Value proposition</h2>
+<p>Mortgage Market Explorer helps homebuyers and housing researchers answer specific questions about New Jersey mortgage activity without assembling their own analysis from large public files. A homebuyer can enter an amount and see where loans of that size were made and which lenders originated them. A researcher can compare a county with its neighbors, follow lending changes over five years, and examine denial patterns by loan purpose.</p>
+<p>The practical alternative is to work through the HMDA Data Browser or download records, decide which outcomes belong in each denominator, join lender and geography information, aggregate the data, and build comparisons in a spreadsheet or notebook. Our application packages those repeated steps into four investigations. Its value is the path from a question to an explained comparison, rather than exclusive access to the data. A researcher who needs arbitrary variables or a different population would still need the source files.</p>
+<p>The shipped application provides:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Investigation</th>
+<th scope="col">What the user receives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A loan like mine</td>
+<td>Up to five counties ranked by originated loans within an adjustable amount range, the matching share of each county's originations, and qualifying leading lenders in the top county.</td>
+</tr>
+<tr>
+<td>Market vs. its neighbors</td>
+<td>An interactive 3D county map and comparisons of denial rates, median loan amounts, and year-over-year origination changes with neighboring counties and the state.</td>
+</tr>
+<tr>
+<td>What changed?</td>
+<td>Application and origination trends from 2021 to 2025, top-three/bottom-three county lists over that interval, and a predecessor/successor lender comparison with a dated merger marker.</td>
+</tr>
+<tr>
+<td>Denial patterns</td>
+<td>County denial comparisons, statewide reported denial reasons, and differences between loan purposes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The December 8–9 release adds a rotating 3D map on the start page and raised top-five counties on A loan like mine. On Market vs. its neighbors, users can drag to rotate, scroll to zoom, click a county to fly in, switch years with the year buttons, and choose <strong>Show all of New Jersey</strong> to return to the statewide view. Height represents originations and color the selected metric. What changed? lists the three counties that dropped the most and the three that held up best, and marks the recorded merger date with a dashed line. The updated <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/user-guide.md">user guide</a> includes 13 screenshots.</p>
+<p>Year, loan purpose, and sample thresholds can be changed on the four investigation screens; the start page has Download and About data but no Filters control; the amount screen also supports a tolerance setting. Filter values are carried in the URL, and screen figures can be downloaded as CSV or JSON. In What changed?, the selected year highlights the charts while the endpoints remain 2021 and 2025.</p>
+<p>We shipped a public read-only application. Homebuyer and researcher are entry paths, not access-control roles. Accounts, saved investigations, watchlists, and loan-pricing comparisons from earlier plans were not implemented. The numbers describe historical lending activity; they do not recommend a lender, predict approval, or establish why a county's outcomes differ. Findings are generated from templates and query results, not an LLM at runtime.</p>
+<h2 id="2-working-with-the-data">2. Working with the data</h2>
+<h3 id="sources-and-volume">Sources and volume</h3>
+<p>The primary source is the HMDA public Loan/Application Register for New Jersey, downloaded through the FFIEC/CFPB Data Browser API. Supporting inputs are the HMDA filers list for lender names, Census county adjacency data, and a small maintained lender-successor file with event sources. The final database covers 21 NJ counties and 2021–2025.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Year</th>
+<th scope="col" style="text-align: right;">Source rows read</th>
+<th scope="col" style="text-align: right;">Application rows loaded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2021</td>
+<td style="text-align: right;">707,685</td>
+<td style="text-align: right;">626,538</td>
+</tr>
+<tr>
+<td>2022</td>
+<td style="text-align: right;">414,459</td>
+<td style="text-align: right;">363,145</td>
+</tr>
+<tr>
+<td>2023</td>
+<td style="text-align: right;">293,775</td>
+<td style="text-align: right;">259,961</td>
+</tr>
+<tr>
+<td>2024</td>
+<td style="text-align: right;">323,940</td>
+<td style="text-align: right;">288,161</td>
+</tr>
+<tr>
+<td>2025</td>
+<td style="text-align: right;">370,769</td>
+<td style="text-align: right;">318,319</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>2,110,628</strong></td>
+<td style="text-align: right;"><strong>1,856,124</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>These figures match both the previously deployed release metadata and a fresh local download/load on December 7. The five-year loader excluded 254,504 records: 240,702 purchased loans, 12,679 records without a usable NJ county, and 1,123 without a loan amount. The 2025 portion contributed 48,316, 3,924, and 210 respectively. These are measured exclusion counts, not estimates. See <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/load-output.txt">the complete five-year load output</a> and <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/source-files.json">source-file hashes</a>.</p>
+<h3 id="why-the-source-could-not-be-loaded-unchanged">Why the source could not be loaded unchanged</h3>
+<p>The source contains more than completed loans. Purchased loans are loans acquired from another institution, not new applications, so we exclude action code 6 during loading. Preapprovals remain in the database but are excluded by the live application's application and denial queries. This distinction prevents the large stored row count from being confused with the denominator of a particular chart.</p>
+<p>The loader stages CSV fields as text before conversion. It handles missing or nonnumeric values, validates county membership and lender identifier length, drops records without required loan amount or occupancy/lien information, and checks numeric ranges before populating narrow columns. Optional values that cannot be represented safely are stored as missing rather than causing an uncontrolled cast. DTI values include ranges as well as numbers, so they are mapped to explicit buckets. A malformed tract identifier can be left null without discarding an otherwise usable county-level record.</p>
+<p>Denial reasons arrive in up to four columns. We unpivot valid reason codes into <code>application_denial_reason</code>, use an application/reason composite key, and remove duplicate pairs. Non-applicable and exempt reason codes are not counted as substantive reasons. Consequently, the reason-share denominator is denials with at least one reported reason, and percentages may exceed 100% when added together. The denial-rate denominator is different: originated, approved-not-accepted, and denied applications, with preapprovals excluded.</p>
+<p>County adjacency introduces another boundary issue. The reference table can retain neighbors outside NJ, but the app compares only neighbors for which NJ application data is available. Lender identities can also change over time. A sourced successor mapping keeps a linked merger visible as a continuing group; it is a maintained mapping, not a comprehensive automatic merger-resolution service.</p>
+<h3 id="schema-and-storage-decisions">Schema and storage decisions</h3>
+<p>The main table stores integer lender and county keys instead of repeating long identifiers, and small numeric category codes instead of labels. Reference tables retain the readable values. Foreign keys enforce lender, county, and code relationships, and the denial child table preserves its application relationship. The schema contains 18 tables, including the unused account-related tables from the earlier design. The application role cannot read those user tables. <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/db/schema.sql">Schema</a> · <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/erd.md">ER diagram</a></p>
+<p>The initial four-year load occupied roughly 305 MB. Narrowing the representation reduced the documented application-row footprint from 129 to 94 bytes; combined with exclusion of purchased loans, the database fell to approximately 211.6 MB. Because both representation and record population changed, the total reduction is not a controlled estimate of normalization alone. The earlier five-year deployment was documented at approximately 254 MB. Our fresh PostgreSQL 18.7 local load measured approximately 253 MiB; storage figures depend on the database version and physical state.</p>
+<p>The download script retries failed requests, writes temporary files before renaming completed downloads, and skips existing inputs. The loader rebuilds the schema and derived summaries and records import provenance. The retained four-year run took 64 seconds on the original machine. The new five-year ETL completed in 398 seconds on Ubuntu WSL2 with its database files on D: through drvfs, excluding installation and download time. These timings describe different workloads and storage environments. Reproducibility also depends on preserving source snapshots: a fixed download URL does not guarantee that its contents will never be revised. <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/etl/README.md">Download and load documentation</a> · <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/etl/load.sh">Loader</a></p>
+<h2 id="3-behavior-at-scale">3. Behavior at scale</h2>
+<h3 id="dataset-construction-and-measurement-method">Dataset construction and measurement method</h3>
+<p>On December 7 we downloaded and loaded the complete five-year source, then built separate databases with <strong>exactly 10,000, 100,000, and 1,856,124 applications</strong> using the same schema. The small datasets are nested deterministic samples of cleaned records, selected by an MD5 ordering of application ID and a fixed seed across all years. They were inserted in original ID order. We retained the full reference tables, copied only matching denial-reason children, and rebuilt market summaries. This tests growth in fact-table volume while keeping reference coverage stable. It is a sampled population, not an assertion that rare categories have the same prevalence at every scale.</p>
+<p>Integrity checks found the intended counts, no orphan denial rows, and summary totals equal to application counts. The samples contain 2,079 and 20,766 denial-reason rows respectively; the full database contains 388,051. The smaller sample is contained in the larger one. Release metadata intentionally describes the full source; actual sample composition is recorded separately in the benchmark output.</p>
+<p>The server was PostgreSQL <strong>18.7 on Ubuntu 26.04 under WSL2</strong>, using an Intel Core i5-12400 (12 logical CPUs), approximately 7.6 GiB available to WSL, and D: storage through a metadata-enabled drvfs mount. Settings included 128 MiB shared buffers, 4 MiB work memory, and at most two workers per gather. No new analytical indexes were added. The Windows Node 22 client and server settings are recorded in the manifest.</p>
+<p>After VACUUM ANALYZE, each of the nine SQL statements exported by the six API modules ran serially with one warm-up and <strong>five measured executions</strong>. We report median PostgreSQL Execution Time from EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON); it excludes planning, network transfer, and browser rendering. Complete JSON plans for all measured runs are retained. An additional text-format execution was captured for readability and excluded from the median.</p>
+<p>The measured SQL was imported directly from the app modules at the time of the December 7 run. Eight statements remain unchanged in the December 9 checkout; the merger statement now also returns the effective date and adjusts its grouping/order for the chart marker. Its timings below refer to the preserved December 7 SQL, not to a new run of the revised statement. The complete original SQL is retained in the manifest. The 3D maps themselves reuse existing data rather than adding a query. Parameters are fixed at year 2025 and home purchase where applicable; the single-county lender case uses county ID 29 and $360,000–$440,000. This prevents a changing filter from being mistaken for a scale effect. <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/app/scripts/benchmark-scale.js">Runner</a> · <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/README.md">Method and reproduction</a> · <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/manifest.json">Environment and SQL manifest</a></p>
+<h3 id="results-december-7-api-query-versions">Results: December 7 API query versions</h3>
+<p>Median execution time in milliseconds:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Query / real page</th>
+<th scope="col" style="text-align: right;">10,000 rows</th>
+<th scope="col" style="text-align: right;">100,000 rows</th>
+<th scope="col" style="text-align: right;">1,856,124 rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>County statistics (map, changes, denials)</td>
+<td style="text-align: right;">3.527</td>
+<td style="text-align: right;">32.627</td>
+<td style="text-align: right;">357.896</td>
+</tr>
+<tr>
+<td>Amount distribution (loan screen, map)</td>
+<td style="text-align: right;">0.739</td>
+<td style="text-align: right;">6.789</td>
+<td style="text-align: right;">238.268</td>
+</tr>
+<tr>
+<td>Top lender per county (map)</td>
+<td style="text-align: right;">1.276</td>
+<td style="text-align: right;">9.685</td>
+<td style="text-align: right;">257.312</td>
+</tr>
+<tr>
+<td>Top lenders in one county/range (loan screen)</td>
+<td style="text-align: right;">0.566</td>
+<td style="text-align: right;">17.448</td>
+<td style="text-align: right;">241.576</td>
+</tr>
+<tr>
+<td>Denial-reason counts (denials)</td>
+<td style="text-align: right;">0.825</td>
+<td style="text-align: right;">7.734</td>
+<td style="text-align: right;">199.797</td>
+</tr>
+<tr>
+<td>Denials with a reported reason (denials)</td>
+<td style="text-align: right;">0.767</td>
+<td style="text-align: right;">7.953</td>
+<td style="text-align: right;">205.033</td>
+</tr>
+<tr>
+<td>Merged lender history (changes; December 7 SQL)</td>
+<td style="text-align: right;">1.161</td>
+<td style="text-align: right;">6.959</td>
+<td style="text-align: right;">189.227</td>
+</tr>
+<tr>
+<td>Release metadata (all screens)</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.015</td>
+</tr>
+<tr>
+<td>County adjacency metadata (all screens)</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">0.033</td>
+</tr>
+</tbody>
+</table></div>
+<p>County statistics is slowest by median at every scale: <strong>3.527 → 32.627 → 357.896 ms</strong>. Its full-scale measured range was 324.321–391.106 ms. The roughly 186-fold increase in application count from the smallest to largest dataset resulted in roughly 101-fold growth in this query's median, with different parallel plans and cache behavior along the way. This is an observation from this environment, not a universal scaling law.</p>
+<p>Metadata queries stay very small because their reference inputs are held constant. Analytical result cardinality also changes: the smallest sample contains 515 county-stat groups versus 525 at full size, and the amount query returns 377 versus 3,504 groups. Sparse samples naturally omit some combinations. Full timings, ranges, populations, and result counts are in <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/results.md">results.md</a> and <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/summary.json">summary.json</a>.</p>
+<h3 id="captured-plan-for-the-slowest-full-scale-query">Captured plan for the slowest full-scale query</h3>
+<p>County statistics filters supported outcomes and purposes, joins application rows to the 21 counties, and computes four conditional counts grouped by year, purpose, and county. Its captured full-scale plan proceeds as follows:</p>
+<ol>
+<li>A <strong>parallel sequential scan</strong> reads the application table. Two workers plus the leader participate. The measured median run reports approximately 617,726 qualifying rows per participant, or about 1.85 million total. The predicate keeps almost all of this cleaned population, which explains why a broad scan is reasonable.</li>
+<li>A <strong>hash join</strong> maps the fact rows to the small county table. Each participant builds a small hash of 21 county records.</li>
+<li>A <strong>partial hash aggregate</strong> reduces each participant's input to year/purpose/county groups. Each participant sorts its small set of groups; <strong>Gather Merge</strong> combines the ordered outputs.</li>
+<li>A <strong>Finalize GroupAggregate</strong> produces 525 rows. The final group estimate was 630, about 20% above the actual result; the plan therefore is not perfectly estimated even though the output remains small.</li>
+</ol>
+<p>The median run records <strong>6,153 shared-buffer hits and 15,097 reads</strong>, with zero temporary blocks written. The smaller scales had no shared-buffer reads in their median county-stat runs. The full application table is about 166 MiB, larger than the 128 MiB shared-buffer setting. Warm-up does not imply the entire full-scale working set remains in PostgreSQL's buffer pool. A buffer read can still be served by the operating-system cache; these counts do not prove physical disk reads, and I/O timing was not enabled.</p>
+<p>The full plan shows in-memory partial aggregation/sorts rather than a temporary-file spill. At 10,000 rows the query uses a nonparallel sequential scan and hash aggregation; at 100,000 rows one parallel worker is launched, and at full scale two are launched. Worker startup and changes in plan shape help explain why individual query timings do not grow uniformly with row count.</p>
+<p>The <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/mme-county-stats.json">complete JSON plans</a> contain the warm-up and all five measured runs, including the 357.896 ms median. The <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/mme-county-stats.txt">complete text plan</a> is the additional 354.023 ms execution; its node counts and timing must not be presented as the median run itself.</p>
+<h3 id="design-decisions-and-historical-experiments">Design decisions and historical experiments</h3>
+<p>An earlier PostgreSQL 16 experiment measured Q-03, an older change-detection query, against direct aggregation and a summary table. Its median of seven timed runs after warm-up was:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Actual rows (older dataset)</th>
+<th scope="col" style="text-align: right;">Direct aggregation</th>
+<th scope="col" style="text-align: right;">Summary table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9,867</td>
+<td style="text-align: right;">2.6 ms</td>
+<td style="text-align: right;">1.4 ms</td>
+</tr>
+<tr>
+<td>98,512</td>
+<td style="text-align: right;">17 ms</td>
+<td style="text-align: right;">5.2 ms</td>
+</tr>
+<tr>
+<td>1,537,805</td>
+<td style="text-align: right;">97 ms</td>
+<td style="text-align: right;">21 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>An ordinary index on loan purpose, county, and year was not selected and left execution around 96 ms. A covering version including action taken enabled an index-only scan after vacuuming, reaching 57 ms with zero recorded heap fetches, but added about 33 MB and remained slower than the summary alternative. Neither experimental index was retained. These are historical design experiments, not before/after results from the new PostgreSQL 18.7 run. <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/query-log.md">Historical query log</a></p>
+<p>The schema retains market_summary, but the shipped APIs aggregate application records directly. The summary includes preapprovals in its application and denial counts, unlike the final screens. Reusing it unchanged would produce the wrong denominator. The shipped approach uses explicit filters, compact aggregate responses, and edge caching. A replacement summary must demonstrate result equivalence before a timing improvement is meaningful.</p>
+<p>The amount endpoint returns a frequency distribution by county and reported amount, allowing the browser to calculate medians and tolerance-window counts without another amount query on each change. Lender rankings still require a county/range query. Caching reduces repeated work, not the cost of an uncached request: distinct ranges and concurrent misses can still multiply work.</p>
+<p>The earlier December 5 laptop measurements (including 183 ms for county statistics) used PostgreSQL 16 and a different machine. Our 357.896 ms result is not evidence that a code change caused a regression. PostgreSQL version, filesystem, memory, and machine differences prevent that conclusion. Neither run measures simultaneous users, cold physical storage, or Vercel request latency. The new measurements satisfy the three-volume query experiment, but do not establish production capacity.</p>
+<h2 id="4-engineering-difficulties">4. Engineering difficulties</h2>
+<p><strong>Fitting real records into a constrained database.</strong> A direct representation of the public file exceeded the original hosting target before additional analytical indexes. The response was to change the representation and define the analytical population, not simply increase capacity. Narrow keys improved storage, but also made correct lookup joins and code handling essential. The retained load logs and schema explain those choices.</p>
+<p><strong>An optimization that did not help.</strong> The ordinary Q-03 index consumed additional storage without being chosen by the planner. The covering index improved that one query but was still an inferior tradeoff to the summary experiment. This taught us to compare plans and storage alongside timing and to avoid keeping an index just because it appeared plausible.</p>
+<p><strong>Reconciling definitions across layers.</strong> The summary-table denominator differed from the final UI's denominator. Separately, the first amount-ranking implementation checked total county originations against the sample threshold rather than matching-range originations. A county with many loans overall could therefore rank on fewer than 30 relevant loans. PR #12 changed eligibility to the relevant count. Executing the deployed data-adapter code against live data verified that, for 2025 home purchases near $3 million ±10%, minimum 23 includes Essex with 23 matches, while minimum 24 or 30 includes no county. The general lesson is that a plausible-looking chart is not evidence that its population is correct.</p>
+<p><strong>Reproducing the system on Windows.</strong> The first WSL setup attempt failed because checked-out shell scripts used Windows CRLF endings. We normalized them and added Git attributes to preserve LF. An isolated PostgreSQL data directory on D: also needed Unix permission support and a WSL-compatible cluster start path. The corrected setup completed a full load and then successfully skipped existing data on a repeat run. This exposed a portability issue that code inspection alone had missed.</p>
+<p><strong>Turning a demo into a deployed system.</strong> The final implementation uses six Node API routes, handwritten parameterized queries, a read-only database role, and a browser data adapter. Successful API responses and JavaScript syntax were checked, and filter calculations were exercised against live data. These checks do not replace browser interaction tests or regression coverage. Invalid county text still falls back to an unfiltered lender query instead of a validation error; this remains a known defect, not a completed fix.</p>
+<h2 id="5-sustainability">5. Sustainability</h2>
+<h3 id="hosting-and-cost">Hosting and cost</h3>
+<p>The course deployment uses Vercel and Supabase free plans. At current documented allowances, Supabase Free includes a 500 MB database and can pause after a week of insufficient activity; the approximately 254 MB application database fits today, but that does not account for future growth, staging space, or service overhead. Supabase Pro starts at $25 per month before additional usage. These are provider terms checked December 7, not a bill or a commitment to upgrade. <a href="https://supabase.com/pricing">Supabase pricing</a> · <a href="https://supabase.com/docs/guides/platform/free-project-pausing">Project pausing</a></p>
+<p>Vercel Hobby is free for personal, non-commercial use and has usage limits. A continuing organizational or commercial service would need its hosting eligibility and budget reassessed, including compute, transfer, and database charges. The free course deployment is not evidence of zero operating cost at arbitrary traffic. <a href="https://vercel.com/docs/plans/hobby">Vercel Hobby</a></p>
+<h3 id="keeping-the-data-current">Keeping the data current</h3>
+<p>There is no scheduled ingestion service. A maintainer must obtain and archive new or revised HMDA inputs, validate their format and counts, update the loader's year list and the frontend/API year limits, review lender-successor mappings, and rebuild the data. Existing downloads are skipped, so upstream revisions will not automatically replace an old local snapshot. Source checksums and explicit release versions would make this process auditable.</p>
+<p>The current loader drops and recreates the <code>mme</code> schema. Running it directly against the serving database risks downtime and partial availability if a later load step fails. A sustainable release process would build in a separate database or staging environment, validate counts and key queries, reapply the reader grants, and switch the app only after validation. Cache invalidation must accompany a new release so old aggregates are not mixed with new metadata. The current cache policy includes a stale-while-revalidate window; merely finishing an import does not immediately refresh every response.</p>
+<h3 id="ownership-and-likely-failure-points">Ownership and likely failure points</h3>
+<p>No post-semester maintainer is assigned. Continued operation needs a named owner with access to the repository, Vercel, Supabase, and recovery procedures, plus a backup owner. That role includes dependency updates, secret rotation, restore checks, data releases, and responding to outages. These are proposed responsibilities, not confirmed team commitments.</p>
+<p>With little traffic, inactivity-related database pausing is a likely availability problem. With more data, storage and rebuild working space become constraints. With more users, uncached full scans, high numbers of distinct range URLs, and concurrent serverless connections can strain the shared database. The pool limit of two is per running application instance, not a global limit of two connections. Growth beyond NJ would require measurement before selecting new indexes, materialized summaries, larger infrastructure, or a different query design.</p>
+<h2 id="6-given-more-time">6. Given more time</h2>
+<p>Our first priority would be <strong>correctness and workload coverage</strong>, rather than a fifth investigation. With the three-scale benchmark and full plans now captured, add automated checks for denominators, matching-range thresholds, empty results, and invalid parameters, followed by concurrent-request and cold-start tests. Those tasks address whether the answers remain trustworthy as the system grows. Browser tests should cover shared filters, map selection, downloads, and mobile use. Hosted TLS certificate verification should also be tightened before treating this as a continuing service.</p>
+<p>The next priority would be <strong>safe data updates</strong>: versioned source snapshots, a validated staging import, explicit cache invalidation, and a recoverable deployment procedure. A system that works for one frozen release is not yet a maintained data product.</p>
+<p>After those foundations, a revised aggregate table with exactly the live screens' definitions would be worth benchmarking against raw aggregation. Its adoption should depend on measured latency, storage, and equality of results. Accounts and saved investigations would come later, and only if users need persistence beyond the existing filtered URLs and exports; they would introduce authentication, ownership checks, and additional maintenance without first fixing the present evidence gaps.</p>
+<h2 id="appendix-a-measurement-evidence-and-reproduction">Appendix A. Measurement evidence and reproduction</h2>
+<p>The December 7 measurements and their raw evidence are stored with the code:</p>
+<ul>
+<li><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/results.md">Results and timing ranges</a> and <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/summary.json">machine-readable summary</a>.</li>
+<li><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/mme-county-stats.txt">Full slowest-query text plan</a> and <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/mme-county-stats.json">all measured JSON plans</a>. The same pair of files exists for every query and scale.</li>
+<li><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/manifest.json">Manifest</a>: exact SQL, parameters, version, relevant settings, source releases and schema hash.</li>
+<li><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/source-files.json">Source hashes</a>, <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/load-output.txt">load output</a>, <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/validation.json">integrity checks</a>, and <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/setup-rerun.txt">successful setup rerun</a>.</li>
+<li><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/README.md">Reproduction instructions</a> and <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/app/scripts/benchmark-scale.js">benchmark runner</a>.</li>
+</ul>
+<p>The exact-size runner samples the fully cleaned dataset; it does not use the ETL's fractional SAMPLE setting. The older query-log wording SAMPLE=10000/100000 is not a valid instruction for the current fractional loader. Use the new runner for exact-sized databases. Keep benchmark credentials outside the repository. The runner accepts only the isolated local cluster and refuses to overwrite existing sample databases.</p>
+<h2 id="appendix-b-recreating-and-reviewing-the-codebase">Appendix B. Recreating and reviewing the codebase</h2>
+<p>The project uses real public records rather than a synthetic generator. Its data-generation equivalent is the download/transform/load pipeline: <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/etl/download.sh">download.sh</a>, <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/etl/load.sh">load.sh</a>, <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/etl/seed_reference.sql">seed_reference.sql</a>, and <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/etl/lender_successor.csv">lender_successor.csv</a>. The <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/README.md">root README</a> documents <code>./setup.sh</code>; Windows setup uses WSL. The <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/app/README.md">application README</a> documents Node startup and deployment. Node 20 or newer is required by the package manifest; database setup and app startup are separate stages.</p>
+<p>The code separates schema, ETL, API queries, the shared database helper, and the browser application. The main browser page remains a large HTML/JavaScript file; the new 3D maps have separate map3d.js and start3d.js modules plus vendored Three.js/OrbitControls. Further modularization and automated tests remain maintenance improvements. The final project page links the live application, schema/ERD, and the existing user guide. The guide is now merged into main through PRs #11 and #15 at <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/user-guide.md">docs/user-guide.md</a>, with 13 screenshots covering the new 3D maps and changes layout. Local WSL setup, a full real-data rebuild, and a repeat setup run were verified on December 7. A complete browser walkthrough remains unverified by this benchmark work.</p><div class="footer">Mortgage Market Explorer · Final Report · Source: docs/final-report.md<br>Prepared for team review. This file reads offline; evidence links require access to the repository.</div></main></div></body></html>

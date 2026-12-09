@@ -1,0 +1,29 @@
+
+==> 1/5 PostgreSQL
+psql: psql (PostgreSQL) 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
+
+==> 2/5 Database
+Database mme already exists
+
+==> 3/5 Raw data (data/raw/, not committed)
+  have data/raw/hmda_nj_2021.csv
+  have data/raw/filers_nj_2021.json
+  have data/raw/hmda_nj_2022.csv
+  have data/raw/filers_nj_2022.json
+  have data/raw/hmda_nj_2023.csv
+  have data/raw/filers_nj_2023.json
+  have data/raw/hmda_nj_2024.csv
+  have data/raw/filers_nj_2024.json
+  have data/raw/hmda_nj_2025.csv
+  have data/raw/filers_nj_2025.json
+  have data/raw/county_adjacency2023.txt
+Raw data ready in data/raw/
+
+==> 4/5 Load
+Already loaded (1856124 applications). To rebuild: RELOAD=1 ./setup.sh
+
+==> 5/5 Git hook
+You'll see the project status after every git pull
+
+Done: 1856124 applications loaded. Open the database with:  psql postgresql:///mme
+

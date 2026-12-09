@@ -1,0 +1,49 @@
+Limit  (cost=3667.52..3667.55 rows=10 width=43) (actual time=14.985..16.757 rows=10.00 loops=1)
+  Buffers: shared hit=1174
+  ->  Sort  (cost=3667.52..3667.61 rows=35 width=43) (actual time=14.984..16.755 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC, l.name
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=1174
+        ->  GroupAggregate  (cost=3662.16..3666.76 rows=35 width=43) (actual time=14.953..16.739 rows=36.00 loops=1)
+              Group Key: c.county_fips, l.lender_id
+              Buffers: shared hit=1174
+              ->  Gather Merge  (cost=3662.16..3666.15 rows=35 width=35) (actual time=14.926..16.717 rows=65.00 loops=1)
+                    Workers Planned: 1
+                    Workers Launched: 1
+                    Buffers: shared hit=1174
+                    ->  Sort  (cost=2662.15..2662.20 rows=21 width=35) (actual time=3.657..3.663 rows=32.50 loops=2)
+                          Sort Key: c.county_fips, l.lender_id
+                          Sort Method: quicksort  Memory: 28kB
+                          Buffers: shared hit=1174
+                          Worker 0:  Sort Method: quicksort  Memory: 25kB
+                          ->  Nested Loop  (cost=45.47..2661.69 rows=21 width=35) (actual time=3.132..3.624 rows=32.50 loops=2)
+                                Buffers: shared hit=1160
+                                ->  Hash Join  (cost=45.47..2660.16 rows=21 width=31) (actual time=3.127..3.611 rows=32.50 loops=2)
+                                      Hash Cond: (COALESCE(s.successor_lender_id, a.lender_id) = l.lender_id)
+                                      Buffers: shared hit=1159
+                                      ->  Hash Left Join  (cost=1.02..2615.67 rows=21 width=10) (actual time=3.026..3.504 rows=32.50 loops=2)
+                                            Hash Cond: (a.lender_id = s.lender_id)
+                                            Buffers: shared hit=1145
+                                            ->  Parallel Seq Scan on application a  (cost=0.00..2614.59 rows=21 width=6) (actual time=3.017..3.490 rows=32.50 loops=2)
+                                                  Filter: ((loan_amount >= 360000) AND (loan_amount <= 440000) AND (year = '2025'::smallint) AND (loan_purpose = '1'::smallint) AND (action_taken = 1) AND (county_id = '29'::smallint))
+                                                  Rows Removed by Filter: 49968
+                                                  Buffers: shared hit=1144
+                                            ->  Hash  (cost=1.01..1.01 rows=1 width=8) (actual time=0.012..0.012 rows=1.00 loops=1)
+                                                  Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                  Buffers: shared hit=1
+                                                  ->  Seq Scan on lender_successor s  (cost=0.00..1.01 rows=1 width=8) (actual time=0.009..0.009 rows=1.00 loops=1)
+                                                        Buffers: shared hit=1
+                                      ->  Hash  (cost=27.53..27.53 rows=1353 width=29) (actual time=0.197..0.198 rows=1353.00 loops=1)
+                                            Buckets: 2048  Batches: 1  Memory Usage: 99kB
+                                            Buffers: shared hit=14
+                                            ->  Seq Scan on lender l  (cost=0.00..27.53 rows=1353 width=29) (actual time=0.004..0.071 rows=1353.00 loops=1)
+                                                  Buffers: shared hit=14
+                                ->  Materialize  (cost=0.00..1.27 rows=1 width=8) (actual time=0.000..0.000 rows=1.00 loops=65)
+                                      Storage: Memory  Maximum Storage: 17kB
+                                      Buffers: shared hit=1
+                                      ->  Seq Scan on county c  (cost=0.00..1.26 rows=1 width=8) (actual time=0.004..0.004 rows=1.00 loops=1)
+                                            Filter: (county_id = '29'::smallint)
+                                            Rows Removed by Filter: 20
+                                            Buffers: shared hit=1
+Planning Time: 0.257 ms
+Execution Time: 16.803 ms

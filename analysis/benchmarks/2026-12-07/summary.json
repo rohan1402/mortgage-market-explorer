@@ -1,0 +1,837 @@
+[
+  {
+    "database": "mme_bench_10000",
+    "rowCount": 10000,
+    "databaseBytes": "12952079",
+    "population": [
+      {
+        "year": 2021,
+        "loan_purpose": 1,
+        "n": 979
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 2,
+        "n": 161
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 4,
+        "n": 111
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 5,
+        "n": 1
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 31,
+        "n": 1433
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 32,
+        "n": 668
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 1,
+        "n": 806
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 2,
+        "n": 223
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 4,
+        "n": 184
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 31,
+        "n": 294
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 32,
+        "n": 400
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 1,
+        "n": 631
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 2,
+        "n": 214
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 4,
+        "n": 205
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 31,
+        "n": 118
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 32,
+        "n": 197
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 1,
+        "n": 662
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 2,
+        "n": 246
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 4,
+        "n": 242
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 5,
+        "n": 1
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 31,
+        "n": 159
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 32,
+        "n": 306
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 1,
+        "n": 689
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 2,
+        "n": 226
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 4,
+        "n": 232
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 31,
+        "n": 277
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 32,
+        "n": 335
+      }
+    ],
+    "results": [
+      {
+        "name": "county-stats",
+        "medianMs": 3.527,
+        "minMs": 3.402,
+        "maxMs": 3.924,
+        "executionMs": [
+          3.402,
+          3.527,
+          3.411,
+          3.538,
+          3.924
+        ],
+        "resultRows": 515
+      },
+      {
+        "name": "amounts",
+        "medianMs": 0.739,
+        "minMs": 0.699,
+        "maxMs": 0.992,
+        "executionMs": [
+          0.706,
+          0.88,
+          0.992,
+          0.739,
+          0.699
+        ],
+        "resultRows": 377
+      },
+      {
+        "name": "top-lenders-each-county",
+        "medianMs": 1.276,
+        "minMs": 1.231,
+        "maxMs": 1.287,
+        "executionMs": [
+          1.281,
+          1.274,
+          1.276,
+          1.287,
+          1.231
+        ],
+        "resultRows": 21
+      },
+      {
+        "name": "top-lenders-one-county",
+        "medianMs": 0.566,
+        "minMs": 0.548,
+        "maxMs": 0.616,
+        "executionMs": [
+          0.608,
+          0.565,
+          0.566,
+          0.548,
+          0.616
+        ],
+        "resultRows": 6
+      },
+      {
+        "name": "denial-reasons",
+        "medianMs": 0.825,
+        "minMs": 0.711,
+        "maxMs": 1.128,
+        "executionMs": [
+          1.128,
+          0.86,
+          0.739,
+          0.825,
+          0.711
+        ],
+        "resultRows": 34
+      },
+      {
+        "name": "denial-reasons-with-reason",
+        "medianMs": 0.767,
+        "minMs": 0.724,
+        "maxMs": 1.089,
+        "executionMs": [
+          0.724,
+          0.726,
+          1.089,
+          0.767,
+          0.898
+        ],
+        "resultRows": 5
+      },
+      {
+        "name": "merger",
+        "medianMs": 1.161,
+        "minMs": 0.749,
+        "maxMs": 1.405,
+        "executionMs": [
+          1.058,
+          0.749,
+          1.161,
+          1.405,
+          1.268
+        ],
+        "resultRows": 5
+      },
+      {
+        "name": "meta-releases",
+        "medianMs": 0.014,
+        "minMs": 0.01,
+        "maxMs": 0.02,
+        "executionMs": [
+          0.02,
+          0.018,
+          0.012,
+          0.01,
+          0.014
+        ],
+        "resultRows": 5
+      },
+      {
+        "name": "meta-neighbors",
+        "medianMs": 0.062,
+        "minMs": 0.046,
+        "maxMs": 0.074,
+        "executionMs": [
+          0.07,
+          0.046,
+          0.058,
+          0.074,
+          0.062
+        ],
+        "resultRows": 84
+      }
+    ]
+  },
+  {
+    "database": "mme_bench_100000",
+    "rowCount": 100000,
+    "databaseBytes": "27369999",
+    "population": [
+      {
+        "year": 2021,
+        "loan_purpose": 1,
+        "n": 10218
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 2,
+        "n": 1686
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 4,
+        "n": 1180
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 5,
+        "n": 3
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 31,
+        "n": 14188
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 32,
+        "n": 6483
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 1,
+        "n": 8413
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 2,
+        "n": 2376
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 4,
+        "n": 1915
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 5,
+        "n": 3
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 31,
+        "n": 2947
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 32,
+        "n": 3864
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 1,
+        "n": 6502
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 2,
+        "n": 2135
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 4,
+        "n": 2156
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 5,
+        "n": 1
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 31,
+        "n": 1207
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 32,
+        "n": 2062
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 1,
+        "n": 6539
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 2,
+        "n": 2297
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 4,
+        "n": 2313
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 5,
+        "n": 7
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 31,
+        "n": 1826
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 32,
+        "n": 2730
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 1,
+        "n": 6497
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 2,
+        "n": 2186
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 4,
+        "n": 2427
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 31,
+        "n": 2631
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 32,
+        "n": 3208
+      }
+    ],
+    "results": [
+      {
+        "name": "county-stats",
+        "medianMs": 32.627,
+        "minMs": 29.614,
+        "maxMs": 40.648,
+        "executionMs": [
+          33.874,
+          32.627,
+          40.648,
+          30.696,
+          29.614
+        ],
+        "resultRows": 525
+      },
+      {
+        "name": "amounts",
+        "medianMs": 6.789,
+        "minMs": 6.34,
+        "maxMs": 7.576,
+        "executionMs": [
+          6.789,
+          6.538,
+          7.576,
+          7.498,
+          6.34
+        ],
+        "resultRows": 1526
+      },
+      {
+        "name": "top-lenders-each-county",
+        "medianMs": 9.685,
+        "minMs": 9.294,
+        "maxMs": 15.208,
+        "executionMs": [
+          15.208,
+          9.369,
+          9.685,
+          10.224,
+          9.294
+        ],
+        "resultRows": 21
+      },
+      {
+        "name": "top-lenders-one-county",
+        "medianMs": 17.448,
+        "minMs": 16.289,
+        "maxMs": 18.284,
+        "executionMs": [
+          18.104,
+          16.573,
+          16.289,
+          17.448,
+          18.284
+        ],
+        "resultRows": 10
+      },
+      {
+        "name": "denial-reasons",
+        "medianMs": 7.734,
+        "minMs": 7.665,
+        "maxMs": 8.313,
+        "executionMs": [
+          8.313,
+          7.665,
+          7.734,
+          7.854,
+          7.695
+        ],
+        "resultRows": 41
+      },
+      {
+        "name": "denial-reasons-with-reason",
+        "medianMs": 7.953,
+        "minMs": 7.265,
+        "maxMs": 8.694,
+        "executionMs": [
+          7.735,
+          7.953,
+          7.265,
+          8.694,
+          8.501
+        ],
+        "resultRows": 5
+      },
+      {
+        "name": "merger",
+        "medianMs": 6.959,
+        "minMs": 6.533,
+        "maxMs": 7.131,
+        "executionMs": [
+          7.007,
+          6.959,
+          6.533,
+          7.131,
+          6.909
+        ],
+        "resultRows": 8
+      },
+      {
+        "name": "meta-releases",
+        "medianMs": 0.015,
+        "minMs": 0.011,
+        "maxMs": 0.016,
+        "executionMs": [
+          0.016,
+          0.015,
+          0.015,
+          0.013,
+          0.011
+        ],
+        "resultRows": 5
+      },
+      {
+        "name": "meta-neighbors",
+        "medianMs": 0.032,
+        "minMs": 0.029,
+        "maxMs": 0.033,
+        "executionMs": [
+          0.033,
+          0.033,
+          0.032,
+          0.029,
+          0.029
+        ],
+        "resultRows": 84
+      }
+    ]
+  },
+  {
+    "database": "mme",
+    "rowCount": 1856124,
+    "databaseBytes": "265868991",
+    "population": [
+      {
+        "year": 2021,
+        "loan_purpose": 1,
+        "n": 188847
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 2,
+        "n": 32162
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 4,
+        "n": 21593
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 5,
+        "n": 76
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 31,
+        "n": 265094
+      },
+      {
+        "year": 2021,
+        "loan_purpose": 32,
+        "n": 118766
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 1,
+        "n": 156485
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 2,
+        "n": 45521
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 4,
+        "n": 35858
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 5,
+        "n": 35
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 31,
+        "n": 52626
+      },
+      {
+        "year": 2022,
+        "loan_purpose": 32,
+        "n": 72620
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 1,
+        "n": 119904
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 2,
+        "n": 39473
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 4,
+        "n": 39465
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 5,
+        "n": 27
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 31,
+        "n": 21675
+      },
+      {
+        "year": 2023,
+        "loan_purpose": 32,
+        "n": 39417
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 1,
+        "n": 120949
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 2,
+        "n": 40993
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 4,
+        "n": 43866
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 5,
+        "n": 158
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 31,
+        "n": 33498
+      },
+      {
+        "year": 2024,
+        "loan_purpose": 32,
+        "n": 48697
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 1,
+        "n": 121932
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 2,
+        "n": 40323
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 4,
+        "n": 44888
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 5,
+        "n": 17
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 31,
+        "n": 50020
+      },
+      {
+        "year": 2025,
+        "loan_purpose": 32,
+        "n": 61139
+      }
+    ],
+    "results": [
+      {
+        "name": "county-stats",
+        "medianMs": 357.896,
+        "minMs": 324.321,
+        "maxMs": 391.106,
+        "executionMs": [
+          357.896,
+          353.027,
+          368.059,
+          391.106,
+          324.321
+        ],
+        "resultRows": 525
+      },
+      {
+        "name": "amounts",
+        "medianMs": 238.268,
+        "minMs": 235.438,
+        "maxMs": 258.463,
+        "executionMs": [
+          238.268,
+          258.463,
+          243.425,
+          237.121,
+          235.438
+        ],
+        "resultRows": 3504
+      },
+      {
+        "name": "top-lenders-each-county",
+        "medianMs": 257.312,
+        "minMs": 235.455,
+        "maxMs": 267.774,
+        "executionMs": [
+          257.312,
+          235.455,
+          267.774,
+          261.395,
+          248.329
+        ],
+        "resultRows": 21
+      },
+      {
+        "name": "top-lenders-one-county",
+        "medianMs": 241.576,
+        "minMs": 220.261,
+        "maxMs": 337.898,
+        "executionMs": [
+          241.576,
+          232.336,
+          220.261,
+          337.898,
+          254.697
+        ],
+        "resultRows": 10
+      },
+      {
+        "name": "denial-reasons",
+        "medianMs": 199.797,
+        "minMs": 182.544,
+        "maxMs": 253.472,
+        "executionMs": [
+          253.472,
+          205.973,
+          197.894,
+          199.797,
+          182.544
+        ],
+        "resultRows": 44
+      },
+      {
+        "name": "denial-reasons-with-reason",
+        "medianMs": 205.033,
+        "minMs": 197.891,
+        "maxMs": 215.915,
+        "executionMs": [
+          205.033,
+          199.149,
+          215.915,
+          197.891,
+          214.673
+        ],
+        "resultRows": 5
+      },
+      {
+        "name": "merger",
+        "medianMs": 189.227,
+        "minMs": 172.617,
+        "maxMs": 216.565,
+        "executionMs": [
+          180.939,
+          172.617,
+          216.565,
+          204.942,
+          189.227
+        ],
+        "resultRows": 8
+      },
+      {
+        "name": "meta-releases",
+        "medianMs": 0.015,
+        "minMs": 0.01,
+        "maxMs": 0.02,
+        "executionMs": [
+          0.02,
+          0.015,
+          0.01,
+          0.015,
+          0.011
+        ],
+        "resultRows": 5
+      },
+      {
+        "name": "meta-neighbors",
+        "medianMs": 0.033,
+        "minMs": 0.032,
+        "maxMs": 0.038,
+        "executionMs": [
+          0.038,
+          0.033,
+          0.033,
+          0.033,
+          0.032
+        ],
+        "resultRows": 84
+      }
+    ]
+  }
+]

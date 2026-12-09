@@ -1,0 +1,30 @@
+Finalize HashAggregate  (cost=37600.19..37657.31 rows=5712 width=18) (actual time=233.671..236.173 rows=3504.00 loops=1)
+  Group Key: c.county_fips, a.loan_amount
+  Batches: 1  Memory Usage: 409kB
+  Buffers: shared hit=9509 read=11713 written=181
+  ->  Gather  (cost=36069.35..37497.37 rows=13709 width=18) (actual time=231.389..234.617 rows=7975.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=9509 read=11713 written=181
+        ->  Partial HashAggregate  (cost=35069.35..35126.47 rows=5712 width=18) (actual time=211.896..212.213 rows=2658.33 loops=3)
+              Group Key: c.county_fips, a.loan_amount
+              Batches: 1  Memory Usage: 409kB
+              Buffers: shared hit=9509 read=11713 written=181
+              Worker 0:  Batches: 1  Memory Usage: 281kB
+              Worker 1:  Batches: 1  Memory Usage: 281kB
+              ->  Hash Join  (cost=1.47..34847.87 rows=29531 width=10) (actual time=193.505..207.209 rows=26873.67 loops=3)
+                    Hash Cond: (a.county_id = c.county_id)
+                    Buffers: shared hit=9509 read=11713 written=181
+                    ->  Parallel Seq Scan on application a  (cost=0.00..34753.24 rows=29531 width=6) (actual time=193.221..203.379 rows=26873.67 loops=3)
+                          Filter: ((year = '2025'::smallint) AND (loan_purpose = '1'::smallint) AND (action_taken = 1))
+                          Rows Removed by Filter: 591834
+                          Buffers: shared hit=9506 read=11713 written=181
+                    ->  Hash  (cost=1.21..1.21 rows=21 width=8) (actual time=0.267..0.268 rows=21.00 loops=3)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=3
+                          ->  Seq Scan on county c  (cost=0.00..1.21 rows=21 width=8) (actual time=0.255..0.256 rows=21.00 loops=3)
+                                Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.131 ms
+Execution Time: 236.375 ms

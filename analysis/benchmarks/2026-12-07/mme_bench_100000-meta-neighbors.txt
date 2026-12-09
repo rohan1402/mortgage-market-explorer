@@ -1,0 +1,14 @@
+Hash Join  (cost=1.47..3.97 rows=64 width=12) (actual time=0.007..0.022 rows=84.00 loops=1)
+  Hash Cond: (county_adjacency.neighbor_fips = county.county_fips)
+  Buffers: shared hit=2
+  ->  Seq Scan on county_adjacency  (cost=0.00..2.16 rows=116 width=12) (actual time=0.001..0.005 rows=116.00 loops=1)
+        Buffers: shared hit=1
+  ->  Hash  (cost=1.21..1.21 rows=21 width=6) (actual time=0.004..0.004 rows=21.00 loops=1)
+        Buckets: 1024  Batches: 1  Memory Usage: 9kB
+        Buffers: shared hit=1
+        ->  Seq Scan on county  (cost=0.00..1.21 rows=21 width=6) (actual time=0.001..0.002 rows=21.00 loops=1)
+              Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.057 ms
+Execution Time: 0.030 ms

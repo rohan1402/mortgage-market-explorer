@@ -1,0 +1,57 @@
+[
+  {
+    "file": "county_adjacency2023.txt",
+    "bytes": 1116106,
+    "sha256": "df62fedd7d27528af7fd870c7ec92232fb2d6bea3ec6cbc9928946b78e128f64"
+  },
+  {
+    "file": "filers_nj_2021.json",
+    "bytes": 82570,
+    "sha256": "1f0a0b42d3418386fb3a3366310d28ff2f403201dd17f359048f28736e41647c"
+  },
+  {
+    "file": "filers_nj_2022.json",
+    "bytes": 84095,
+    "sha256": "1130e1735285dd3c90bd2e0491f38673caaa3d80865f3450daf202e59036f441"
+  },
+  {
+    "file": "filers_nj_2023.json",
+    "bytes": 84048,
+    "sha256": "44ab372ec5723f02ebb72adcc37eaf0eec0b490d0f956f57d03450727f0e4863"
+  },
+  {
+    "file": "filers_nj_2024.json",
+    "bytes": 80882,
+    "sha256": "7a9686641131c590c232d98800b827f94e7827c776b61165e52de3039f5e5df8"
+  },
+  {
+    "file": "filers_nj_2025.json",
+    "bytes": 81242,
+    "sha256": "d15ca16fc5176488fc7cb16e5a89fe8dc5ce5fd5015d2c895e9c0fa3b4a7c4b2"
+  },
+  {
+    "file": "hmda_nj_2021.csv",
+    "bytes": 270349062,
+    "sha256": "f06ca781bae921125ed0216e2b8fa559eba8f7172e38b8db10ed68578169658a"
+  },
+  {
+    "file": "hmda_nj_2022.csv",
+    "bytes": 157950296,
+    "sha256": "5e3d2d491c6237f6acc3388c76f4ea0f53b051881979ce8ab8614e3eba2aedc5"
+  },
+  {
+    "file": "hmda_nj_2023.csv",
+    "bytes": 112157222,
+    "sha256": "c5a7557fa6917b4b3b51484db896629deb65526f29afc73b4ded47b7fed4876f"
+  },
+  {
+    "file": "hmda_nj_2024.csv",
+    "bytes": 122886439,
+    "sha256": "229eebc63eb942565f23660fb85119bb31a1aac693103697e019d4dbd0380c74"
+  },
+  {
+    "file": "hmda_nj_2025.csv",
+    "bytes": 140475839,
+    "sha256": "2727de1687edaac1458707ce6da541bc6d2f60d3573491359f7032579664a280"
+  }
+]
