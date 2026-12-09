@@ -7,7 +7,7 @@ DBMS course project, Fall 2026: Alex Goferman, Rohan Pant, Junemo Moon, Juhun Ki
 
 ## Project status
 <!-- status:start -->
-_Updated 2026-12-06. When you finish or start a task, update this section in the same commit._
+_Updated 2026-12-08. When you finish or start a task, update this section in the same commit._
 
 **Where we are:** the data and schema are done, and the midterm work is split (owners below). Everything is to be finalized by **Tue 10/20, 3:00 PM**. We pitch **Thu 10/22, 6–9 PM**, and the project page is due **Fri 10/23, end of day** (grading starts 10/24).
 
@@ -29,12 +29,13 @@ _Updated 2026-12-06. When you finish or start a task, update this section in the
 ✅ done · 🟡 in progress · ⬜ not started. Late = −5 points. Midterm owners and pitch split are from the team's plan for 10/22. Course dates: professor's Canvas notes of 10/9 and 10/12.
 
 ### Done so far (newest first, keep about 5)
+- **12/8** "A loan like mine" top 5 map is 3D too: the top 5 counties rise with their rank on them.
+- **12/8** Start page has the 3D New Jersey map turning slowly behind the cards (height = loans made, color = denial rate). Same county-stats data, no new query.
+- **12/8** "Market vs. its neighbors" map is now 3D: counties as blocks (height = loans made, color = the measure picked), click to fly in, year buttons. Uses the same county-stats data, no new query.
 - **12/6** User interaction guide drafted: [docs/user-guide.md](docs/user-guide.md), 12 screenshots in `docs/images/guide/`. Team decided: no sign-in feature for the final (public, read-only data).
 - **12/5** App built on real data, NJ 2021–2025 (1,856,124 applications, 254 MB). Stack: Supabase + Vercel (D4, D5).
 - **10/18** Four investigations, with denial reasons as its own (Denial patterns). D1 and D20 decided; docs and midterm page updated.
 - **10/18** ERD, design alternatives and query log merged (PR #3).
-- **10/18** Midterm page drafted: [docs/midterm-page.md](docs/midterm-page.md).
-- **10/18** The project page will be a live Canvas page, as the course requires (D7 updated).
 
 ### Next up
 1. Re-check the figures quoted in the user guide against the live site, then put the guide on the project page (by Wed 12/9).
