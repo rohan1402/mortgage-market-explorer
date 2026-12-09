@@ -2,6 +2,7 @@
 
 **App:** https://mortgage-market-explorer.vercel.app
 **Data:** Public HMDA data (FFIEC Data Browser), New Jersey, 2021 to 2025. Loaded 2026-12-05.
+**Screenshots:** taken 2026-12-06, before the 3D map update of 2026-12-08. Layout and colors differ slightly from the live site; the steps and numbers are the same.
 **Author:** Juhun Kim (STATS 694, Fall 2026)
 
 This guide walks a first-time user through every screen of the app: what to click, what appears, and how to read the result.
@@ -36,11 +37,13 @@ The page has three parts:
 |---|---|---|
 | Navigation bar | top | Four tabs, one per screen. The current screen is shaded. |
 | Two entry cards | middle | **For homebuyers** leads to *A loan like mine*. **For researchers** lists three questions that lead to the other three screens. |
-| Tools | top right | **Filters**, **Download**, **About data**. These are available on every screen. |
+| Tools | top right | **Download** and **About data** on every screen; **Filters** on the four investigation screens. |
 
 3. Pick an entry card, or click a tab. You can switch tabs at any time; your filter settings follow you.
 
-The two lines at the bottom of every screen state the data source and the denial-rate formula. They never change.
+Behind the cards a 3D map of New Jersey turns slowly. Each block is a county: taller means more loans made in the current year, and the color shows how often applications were turned down. It is decoration on this page; the interactive maps are on the screens themselves.
+
+The line at the bottom of every screen states the data source. The denial-rate formula is in **About data** and at the bottom of the screens that use it.
 
 ---
 
@@ -81,7 +84,7 @@ Click **Apply**. The screen reloads with the new settings and the URL updates, s
 4. Read the result, top to bottom:
    - **Headline county.** The county with the most loans within ±10% of your amount (tolerance is adjustable in Filters). Example for $250k in 2025: Camden County, 869 of the 7,253 home purchase loans near $250,000 in New Jersey.
    - **"About 16% of all home purchase loans there were this size."** This tells you how typical your amount is in that county.
-   - **Where loans this size were made.** A ranked bar list of the top five counties with their loan counts. The map on the right shades the same five counties and numbers them 1 to 5.
+   - **Where loans this size were made.** A ranked bar list of the top five counties with their loan counts. On the 3D map to the right the same five counties rise up; taller means more loans of this size.
    - **Who made the most of them in [county].** The three lenders with the most loans of this size in the headline county, with counts.
 5. Change the amount and watch the ranking move. $250k points to South Jersey (Camden, Ocean, Burlington, Gloucester, Atlantic). $400k points to Ocean and Middlesex. $500k points to Middlesex, Monmouth, Bergen.
 
@@ -107,8 +110,8 @@ Click **Apply**. The screen reloads with the new settings and the URL updates, s
    - **Home purchase denials** (default): share of applications turned down.
    - **Typical loan**: the median loan amount.
    - **Change since 2024**: percent change in loans made from the prior year.
-3. **Hover** over any county on the map to see its number in a tooltip.
-4. **Click** a county to pin it. The right-hand panel fills in.
+3. The map is 3D. Block height shows loans made; color shows the chosen measure. **Drag** to spin the map, **scroll** to zoom, and use the **year buttons** under the map to switch years without opening Filters.
+4. **Click** a county. The map flies to it and the right-hand panel fills in.
 
 ![Essex pinned, denials](images/guide/05-map-essex-denials.png)
 
@@ -126,7 +129,7 @@ Click **Apply**. The screen reloads with the new settings and the URL updates, s
 
 **How to read it**
 
-- Map shading uses five bins; the legend under the map gives the ranges for the current measure and year.
+- Map color uses five bins; the legend under the map gives the ranges for the current measure and year. Height is always loans made, whatever measure is selected.
 - "Next door" is one pooled number for all counties that share a border with the pinned one, not an average of their rates.
 - Counties with fewer than the minimum sample size (30) applications are drawn but not ranked.
 - In the **Change since 2024** view, bar length shows the size of the change; the sign is in the number (Hudson -4.7% has the longest bar).
@@ -140,7 +143,7 @@ Click **Apply**. The screen reloads with the new settings and the URL updates, s
 **Steps**
 
 1. Click **What changed from 2021 to 2025?** on the start page, or the **What changed?** tab.
-2. The screen shows four cards for the loan purpose set in Filters (default: home purchase). The year set in Filters is highlighted in each chart.
+2. The screen shows four cards for the loan purpose set in Filters (default: home purchase). The big numbers count up when the page opens. The year set in Filters is highlighted in each chart.
 
 ![What changed?](images/guide/10-what-changed.png)
 
@@ -150,13 +153,13 @@ Click **Apply**. The screen reloads with the new settings and the URL updates, s
 |---|---|---|
 | **How application activity changed** | % change in applications, 2021 to 2025 (home purchase: -35.4%, 188,123 to 121,526) | applications per year |
 | **The longer lending trend** | % change in loans made, 2021 to 2025 (-38.7%, 131,573 to 80,621) | loans made per year |
-| **The county that fell the most** | that county's % change in loans made (Hunterdon, -46.9%, 2,292 to 1,218) | one dot per county on a scale from the biggest fall to the biggest rise; the named county is the orange dot |
-| **Follow the lender group through a merger** | combined 2025 originations of a merged lender pair (Lakeland Bank / Provident Bank: 352) | predecessor (light blue) and successor (dark blue) per year; after the merger the predecessor's bar drops to 0 |
+| **The county that fell the most** | that county's % change in loans made (Hunterdon, -46.9%, 2,292 to 1,218) | the three counties that fell most and the three that fell least (or rose), with their % change |
+| **Follow the lender group through a merger** | combined 2025 originations of a merged lender pair (Lakeland Bank / Provident Bank: 352) | predecessor (light blue) and successor (dark blue) per year, with a marker on the year the merger happened; after it the predecessor's bar drops to 0 |
 
 **How to read it**
 
 - *Applications* include approved, denied, withdrawn and incomplete files; preapprovals are excluded. *Loans made* means the loan closed.
-- In the county card, only counties that meet the minimum sample size in both 2021 and 2025 appear.
+- In the county card, only counties with at least the minimum sample size of loans in both 2021 and 2025 appear.
 - The merger card exists because lenders change names and merge. The database links a predecessor to its successor so the pair is counted as one lender group. In the example, Lakeland Bank reports 0 loans in 2024 and 2025 because its lending now appears under Provident Bank.
 - Change the **Loan purpose** filter to see the same four cards for refinance or home improvement; the picture is very different from home purchase.
 
