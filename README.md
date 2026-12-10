@@ -7,42 +7,35 @@ DBMS course project, Fall 2026: Alex Goferman, Rohan Pant, Junemo Moon, Juhun Ki
 
 ## Project status
 <!-- status:start -->
-_Updated 2026-12-09. When you finish or start a task, update this section in the same commit._
+_Updated 2026-12-10. When you finish or start a task, update this section in the same commit._
 
-**Where we are:** the public read-only app is live on Supabase + Vercel with NJ HMDA 2021–2025 (1,856,124 applications). PR #10 and the minimum-sample fix in PR #12 are merged. Final app, user guides and project documentation are due **Wed 12/9, 11:59 PM**; the final presentation is **Thu 12/10**. The user guide is on main through PRs #11 and #15, with 13 screenshots. The app includes the 3D maps and updated changes screen (PRs #13 and #14). A final Canvas page draft is now available in [docs/final-page.md](docs/final-page.md); the [Final Report draft](docs/final-report.md) now covers the supplied rubric. Current-query scale measurements and full execution plans are now recorded in [benchmark results](analysis/benchmarks/2026-12-07/results.md); Canvas publication and presentation readiness remain pending.
+**Where we are:** the public read-only app is live at https://mortgage-market-explorer.vercel.app (Supabase + Vercel, NJ HMDA 2021–2025, 1,856,124 applications). The user guide, final report, final page and scale benchmarks are on main (PRs #11, #15, #16). What's left: post the app link on Canvas (Thu 12/10, 5 PM), the presentation, and the codebase, project page and user guide on Canvas (Fri 12/11, 11:59 PM).
 
 ### Deadlines
 | Due | Deliverable | Pts | Owner | Status |
 |---|---|---|---|---|
 | Wed 9/30 | Proposal | 3 | Team | ✅ Submitted |
-| **Tue 10/20, 3:00 PM** | _Team target:_ all midterm work finalized, everyone's GitHub username in | | Everyone | 🟡 All four of us are on GitHub; midterm work in progress |
-| **Thu 10/22, 6–9 PM** (our slot) | Midterm pitch, up to 15 min: introduction and problem (7 min), ER diagram and mockups (3 min), where the data comes from and why it's hard (5 min). No working app needed. | 10 | Alex, Junemo, Rohan (in that order) | ⬜ Not started |
-| **Fri 10/23, end of day** | Project page live on Canvas: a midterm page with the ER diagram, schema, data plan and mockups (the proposal already has its own page) | 4 | Alex, Rohan | 🟡 Draft: [docs/midterm-page.md](docs/midterm-page.md). Mockups still to add; not on Canvas yet. |
-| **Fri 10/23, end of day** | ER diagram, schema and data plan (on the page) | 3 | Juhun | ✅ Done: [ERD](docs/erd.md), [schema](db/schema.sql), [data plan](docs/data-plan.md) (PR #3 merged 10/18). On the draft page. |
-| **Fri 10/23, end of day** | Mockups, at least one screen per user type (on the page) | 4 | Junemo | 🟡 In progress |
-| Wed 12/9, 11:59 PM | Live app + sample sign-ins (3 of the 15 pts for ≥1M rows) | 15 | Rohan | 🟡 App built on NJ 2021–2025 (1.86M rows), [PR #10](https://github.com/rohan1402/mortgage-market-explorer/pull/10). Live: https://mortgage-market-explorer.vercel.app (Supabase + Vercel). No sign-in needed (public, read-only data). |
-| Wed 12/9, 11:59 PM | User guides | 4 | Juhun | ✅ [User guide](docs/user-guide.md) and 13 screenshots merged (PRs #11, #15); includes 3D-map controls and the updated changes screen. |
-| Wed 12/9, 11:59 PM | Documented code + project page | 6 | TBD | 🟡 Final page drafted in [docs/final-page.md](docs/final-page.md); review and publish to Canvas. Final Report and three-scale measurements complete as drafts; final review and Canvas publication pending. |
-| With final code (per supplied rubric) | Final Report | 6 | TBD | 🟡 [Draft](docs/final-report.md) written; exact 10k/100k/full current-query measurements and complete execution plans included. |
-| Thu 12/10, in class | Final presentation, up to 15 min | 10 | TBD | ⬜ Not started |
-| Before 12/10 | Bonus: real bugs found in other teams' apps | +2 | Anyone | — |
+| Thu 10/22 | Midterm pitch | 10 | Alex, Junemo, Rohan | ✅ Done |
+| Fri 10/23 | Midterm project page: ER diagram, schema, data plan, mockups | 7 + 3 + 4 | Team | ✅ Done ([ERD](docs/erd.md), [schema](db/schema.sql), [data plan](docs/data-plan.md), [midterm page](docs/midterm-page.md)) |
+| **Thu 12/10, 5:00 PM** | Working app, link posted on Canvas and open to the class | 15 | Rohan | ✅ Live: https://mortgage-market-explorer.vercel.app. No sign-in needed (public, read-only data). Post the link on Canvas. |
+| **Thu 12/10 or Fri 12/11** (our slot) | Final presentation | 10 | Alex | 🟡 Deck in progress |
+| **Fri 12/11, 11:59 PM** | Codebase + project page | 8 | Junemo | 🟡 Code, [final report](docs/final-report.md) and [final page](docs/final-page.md) on main. Publish the page on Canvas. |
+| **Fri 12/11, 11:59 PM** | User interaction guide | 4 | Juhun | ✅ [User guide](docs/user-guide.md) with 13 screenshots (PRs #11, #15) |
+| Before presentations | Bonus: real bugs found in other teams' apps | +2 | Anyone | — |
 
-✅ done · 🟡 in progress · ⬜ not started. Late = −5 points. Midterm owners and pitch split are from the team's plan for 10/22. Course dates: professor's Canvas notes of 10/9 and 10/12. Final Report (6 points) and documented code/project page (6 points) reflect the final rubric supplied on 12/7.
+✅ done · 🟡 in progress · ⬜ not started. Late = −5 points.
 
 ### Done so far (newest first, keep about 5)
-- **12/9** Packaged the final report, Canvas publishing HTML, complete scale-benchmark evidence, reproduction scripts and WSL setup fixes for review on `codex/final-deliverables-benchmarks`. Canvas publication remains a separate final step.
-- **12/9** Synced to main 83bf941 and incorporated team feedback into the final page/report and HTML editions: 3D controls, year buttons, statewide reset, top/bottom county lists, and merger date marker. Guide links now target main with 13 screenshots. December 7 merger timings are explicitly labeled as the prior SQL version.
-- **12/9** Added [Canvas publishing kit](docs/final-page-canvas.html) with preview/copy instructions and [Final Report reading edition](docs/final-report.html) with contents, formatted tables and print styling. Browser previews and exported links checked; actual Canvas publication and GitHub push remain pending.
-- **12/8** Rechecked final deliverables: all 27 timing medians match 135 measured execution plans, and 69 local documentation references resolve. Report and page content are ready for team review; commit/push and Canvas publication remain outstanding.
-- **12/7** Completed [local scale benchmarks](analysis/benchmarks/2026-12-07/results.md): exact 10,000 / 100,000 / 1,856,124 applications, nine current API statements, five measured runs each, full JSON/text plans. Slowest median: county-stats 3.527 / 32.627 / 357.896 ms. Fixed WSL setup portability and verified full load plus repeat setup.
+- **12/10** Top-lenders API now rejects a bad `county` value with an error instead of returning the statewide list.
+- **12/9** Final report, final page, Canvas HTML and scale benchmarks merged (PR #16).
+- **12/9** User guide updated for the 3D maps (PR #15).
+- **12/8** 3D county maps and the new What changed? screen (PRs #13, #14).
+- **12/7** Scale benchmarks at 10,000 / 100,000 / 1,856,124 applications ([results](analysis/benchmarks/2026-12-07/results.md)).
 
 ### Next up
-1. Review the measured [Final Report](docs/final-report.md) and final page, then publish to Canvas with schema, guide, live link, report and benchmark evidence. Verify the published guide link and prepare the 12/10 presentation.
-2. Reject invalid county inputs instead of returning statewide results. The loan-range minimum-sample ranking issue is fixed and verified (PR #12).
-3. Add focused regression checks for filters, minimum samples and API validation; there is currently no automated app test workflow.
-4. Reconcile PROJECT.md and setup documentation with the decided public read-only app and 2021–2025 dataset. Local setup/rebuild has passed; complete a browser walkthrough and verify final deployment before the 12/9 deadline.
-
-Still open in the decision tracker: D8, D12–D15, D18 ([open decisions](docs/open-decisions.md)); reconcile these with the 12/5 scope decision before submission.
+1. Post the live app link on Canvas by Thu 12/10, 5 PM.
+2. Publish the final page on Canvas and check its links.
+3. Final presentation.
 <!-- status:end -->
 
 ### Latest activity

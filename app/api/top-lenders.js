@@ -31,7 +31,15 @@ export default handler(async (q) => {
   const year = intParam(q.year, { min: 2021, max: 2025 });
   const purpose = PURPOSE_CODES[q.purpose];
   if (!year || !purpose) return { error: 'year and purpose are required' };
-  const county = q.county ? intParam(String(q.county).slice(-3), { min: 1, max: 999 }) : null;
+  // county is a NJ FIPS code: "34013" or just "013". Anything else is an error,
+  // so a typo never falls back to the statewide list. A well-formed code with no
+  // data (e.g. 34999) gives an empty list.
+  let county = null;
+  if (q.county !== undefined && q.county !== '') {
+    const m = /^(?:34)?(\d{3})$/.exec(String(q.county));
+    county = m ? intParam(m[1], { min: 1, max: 999 }) : null;
+    if (county === null) return { error: 'county must be a NJ county FIPS code, like 34013' };
+  }
   const lo = q.lo ? intParam(q.lo, { min: 0, max: 2e9 }) : 0;
   const hi = q.hi ? intParam(q.hi, { min: 0, max: 2e9 }) : 2e9;
   if (lo === null || hi === null) return { error: 'bad amount range' };
