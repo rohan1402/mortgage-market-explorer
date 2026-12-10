@@ -1,0 +1,243 @@
+<div style="max-width:1040px;margin:0 auto;font-family:Arial,sans-serif;line-height:1.7;color:#18343c;"><h2 id="mortgage-market-explorer-final-project" style="font-size:30px;line-height:1.2;color:#153d46;margin:8px 0 20px;">Mortgage Market Explorer — Final Project</h2>
+<p style="margin:0 0 16px;"><strong>Course:</strong> Data Management for Advanced Data Science Applications, Fall 2026<br/>
+<strong>Team:</strong> Alex Goferman, Rohan Pant, Junemo Moon, Juhun Kim<br/>
+<strong>Updated:</strong> December 10, 2026</p>
+<h3 id="1-overview-and-access" style="font-size:23px;line-height:1.3;color:#153d46;border-bottom:2px solid #d9e7e6;padding-bottom:10px;margin:32px 0 16px;">1. Overview and access</h3>
+<p style="margin:0 0 16px;">Mortgage Market Explorer turns public mortgage records into four guided investigations of New Jersey lending. A homebuyer can explore where loans near a target amount are common and which lenders made them. A researcher can compare neighboring counties, examine changes over time, and investigate denial patterns. Each screen combines a question, a comparison, and a finding generated from query results.</p>
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:18px 0;">
+<thead>
+<tr>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">Resource</th>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Live application</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><a href="https://mortgage-market-explorer.vercel.app" style="color:#096b76;text-decoration:underline;">Open Mortgage Market Explorer</a></td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Codebase</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><a href="https://github.com/rohan1402/mortgage-market-explorer" style="color:#096b76;text-decoration:underline;">GitHub repository</a></td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">User guide</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/user-guide.md" style="color:#096b76;text-decoration:underline;">Screen-by-screen instructions and screenshots</a></td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Final report</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/final-report.md" style="color:#096b76;text-decoration:underline;">Read the written report</a></td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Data setup and reproduction</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/README.md#setup" style="color:#096b76;text-decoration:underline;">Repository setup instructions</a></td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Setup and deployment</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/app/README.md" style="color:#096b76;text-decoration:underline;">Application README</a></td>
+</tr>
+</tbody>
+</table>
+<p style="margin:0 0 16px;"><strong>No sample account is required.</strong> The final application is public and read-only. Homebuyer and researcher entry points lead to the same available investigations; they are not permission roles. Findings use templates filled with query results, without an LLM generating claims at runtime.</p>
+<p style="margin:0 0 16px;">Since the midterm, the project has moved from mockups to a deployed application, expanded from four years to five, and grown from 1,537,805 to <strong>1,856,124 application records</strong>. Accounts, saved investigations, and watchlists are outside the implemented final scope.</p>
+<h3 id="2-implemented-investigations" style="font-size:23px;line-height:1.3;color:#153d46;border-bottom:2px solid #d9e7e6;padding-bottom:10px;margin:32px 0 16px;">2. Implemented investigations</h3>
+<h4 id="a-loan-like-mine" style="font-size:18px;color:#175a63;margin:24px 0 12px;">A loan like mine</h4>
+<p style="margin:0 0 16px;">Choose a loan amount, year, purpose, and tolerance. The screen ranks up to five counties by the number of originated loans within that amount range and shows qualifying leading lenders in the top county. It also reports the matching loans as a share of that county's originations.</p>
+<p style="margin:0 0 16px;">The top-five county results also appear as raised blocks on a 3D map, with height showing matching loan volume.</p>
+<p style="margin:0 0 16px;">The default minimum sample is 30. Eligibility uses the number of loans <strong>inside the selected amount range</strong>, for both county and lender rankings. These counts describe lending activity, not which lender offers the best terms.</p>
+<p style="margin:0 0 16px;"><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/images/guide/03-loan-400k.png" style="color:#096b76;text-decoration:underline;">View the homebuyer screen: $400,000 example</a></p>
+<h4 id="market-vs-its-neighbors" style="font-size:18px;color:#175a63;margin:24px 0 12px;">Market vs. its neighbors</h4>
+<p style="margin:0 0 16px;">The map is now interactive and three-dimensional: drag to rotate, scroll to zoom, and click a county to fly to it or choose one from the list. Block height shows loans made; color shows the selected measure. Year buttons beneath the map switch years, and <strong>Show all of New Jersey</strong> returns to the statewide view. Compare its denial rate, median originated loan amount, or change in originations with neighboring counties and New Jersey as a whole. Neighbor comparisons pool the underlying counts or loan amounts; they do not average county rates or medians. Only New Jersey neighbors are included in the app's comparisons.</p>
+<p style="margin:0 0 16px;"><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/images/guide/05-map-essex-denials.png" style="color:#096b76;text-decoration:underline;">View the county comparison screen</a></p>
+<h4 id="what-changed" style="font-size:18px;color:#175a63;margin:24px 0 12px;">What changed?</h4>
+<p style="margin:0 0 16px;">Four cards show application activity, originations, county changes, and a linked lender merger. The comparison spans <strong>2021 to 2025</strong>; the Year setting highlights a year in the charts rather than changing the comparison endpoints. The county card now lists the <strong>three counties that dropped the most</strong> and the <strong>three that held up best</strong>, subject to the minimum sample in both endpoint years. The merger chart includes a dashed date marker (for example, <strong>Merged, May 2024</strong>) using the recorded effective date, so a predecessor and successor can be followed together.</p>
+<p style="margin:0 0 16px;"><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/images/guide/10-what-changed.png" style="color:#096b76;text-decoration:underline;">View the changes screen: trends</a> · <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/images/guide/10b-what-changed-bottom.png" style="color:#096b76;text-decoration:underline;">County rankings and merger marker</a></p>
+<h4 id="denial-patterns" style="font-size:18px;color:#175a63;margin:24px 0 12px;">Denial patterns</h4>
+<p style="margin:0 0 16px;">Compare county denial rates for a selected loan purpose, see statewide reasons reported for denials, and compare statewide rates across five purposes. Reason labels can be displayed in plain language or reported terminology.</p>
+<p style="margin:0 0 16px;"><strong>Denial rate = denied / (originated + approved-not-accepted + denied).</strong> Preapprovals are excluded. Reason percentages use denied applications with at least one reported reason as their denominator. Because an application can have multiple reasons, those percentages can total more than 100%.</p>
+<p style="margin:0 0 16px;"><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/images/guide/08-denials-home-purchase.png" style="color:#096b76;text-decoration:underline;">View the denial-patterns screen</a></p>
+<h4 id="shared-controls" style="font-size:18px;color:#175a63;margin:24px 0 12px;">Shared controls</h4>
+<p style="margin:0 0 16px;">The start page has a slowly rotating 3D NJ map behind the entry cards. Download and About data are available throughout; Filters appears on the four investigation screens, not on the start page. Filters support 2021–2025, five loan purposes, and an adjustable minimum sample size (1–10,000). The loan-amount screen also supports ±5%, ±10%, ±15%, and ±20% tolerance. Shared filter values are carried in the URL. CSV and JSON downloads export the current screen's figures and conditions; About data explains the source and denominator.</p>
+<h3 id="3-data-and-loading" style="font-size:23px;line-height:1.3;color:#153d46;border-bottom:2px solid #d9e7e6;padding-bottom:10px;margin:32px 0 16px;">3. Data and loading</h3>
+<p style="margin:0 0 16px;">The dataset combines the HMDA public Loan/Application Register, HMDA lender names, Census county adjacency data, and a maintained lender-successor mapping. The scope is <strong>New Jersey's 21 counties, 2021–2025</strong>.</p>
+<p style="margin:0 0 16px;">The following counts come from the deployed application's release metadata, checked December 7, 2026. All five releases show a load date of December 5, 2026.</p>
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:18px 0;">
+<thead>
+<tr>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">Year</th>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">Source rows read</th>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">Application rows loaded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">2021</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">707,685</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">626,538</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">2022</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">414,459</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">363,145</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">2023</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">293,775</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">259,961</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">2024</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">323,940</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">288,161</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">2025</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">370,769</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">318,319</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><strong>Total</strong></td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><strong>2,110,628</strong></td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><strong>1,856,124</strong></td>
+</tr>
+</tbody>
+</table>
+<p style="margin:0 0 16px;">The loader stages raw fields, converts valid values, excludes purchased loans and records with unusable required fields, logs exclusion reasons, and rebuilds derived summaries. It also checks lender identifiers and numeric ranges before insertion. Stored application records include outcomes that individual screens later exclude; the database row count is therefore not the denominator of every chart.</p>
+<p style="margin:0 0 16px;">The repository's <code>./setup.sh</code> handles database setup, download, and loading. <code>etl/load.sh</code> rebuilds the schema from empty, so it is a rebuild operation rather than an incremental update. Raw downloads are not committed to GitHub. Application startup and deployment are documented separately in the application README.</p>
+<p style="margin:0 0 16px;">Sources and transformation details: <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/etl/README.md" style="color:#096b76;text-decoration:underline;">ETL documentation</a>, <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/etl/download.sh" style="color:#096b76;text-decoration:underline;">download script</a>, and <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/etl/load.sh" style="color:#096b76;text-decoration:underline;">loader</a>.</p>
+<h3 id="4-er-diagram-and-schema" style="font-size:23px;line-height:1.3;color:#153d46;border-bottom:2px solid #d9e7e6;padding-bottom:10px;margin:32px 0 16px;">4. ER diagram and schema</h3>
+<p style="margin:0 0 16px;"><a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/images/erd.png" style="color:#096b76;text-decoration:underline;"><img alt="Database ER diagram" src="https://raw.githubusercontent.com/rohan1402/mortgage-market-explorer/main/docs/images/erd.png" style="max-width:100%;height:auto;border:1px solid #d9e3e5;"/></a></p>
+<p style="margin:0 0 16px;">The diagram covers the schema, including retained tables that the final app does not use. Full definitions and constraints are in <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/db/schema.sql" style="color:#096b76;text-decoration:underline;">db/schema.sql</a>; the diagram's source is in <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/erd.md" style="color:#096b76;text-decoration:underline;">docs/erd.md</a>.</p>
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:18px 0;">
+<thead>
+<tr>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">Table group</th>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">Purpose and relationships</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><code>application</code></td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Main fact table; integer lender and county foreign keys and compact category codes keep records narrow.</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><code>application_denial_reason</code></td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">One row per application/reason pair, with a composite primary key and an application foreign key.</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><code>lender</code>, <code>lender_successor</code></td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Lender identifiers and names, plus predecessor/successor relationships.</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><code>county</code>, <code>county_adjacency</code>, <code>census_tract</code></td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Geography and neighbors; tract attributes are keyed by tract and year.</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Code lookup tables</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Labels for action, purpose, loan type, occupancy, denial reason, and DTI codes.</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><code>data_release</code></td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Import provenance and row counts, unique by year and state.</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><code>market_summary</code></td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Import-time aggregates retained for the measured summary-table design alternative. The live APIs currently query application records directly.</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;"><code>app_user</code>, <code>saved_investigation</code>, <code>watchlist_item</code></td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Retained from the earlier account design; unused by the final app and inaccessible to its database reader role.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-architecture-and-access-control" style="font-size:23px;line-height:1.3;color:#153d46;border-bottom:2px solid #d9e7e6;padding-bottom:10px;margin:32px 0 16px;">5. Architecture and access control</h3>
+<p style="margin:0 0 16px;"><strong>Browser (HTML/JavaScript with Three.js 3D maps) → Vercel Node API → PostgreSQL on Supabase.</strong></p>
+<p style="margin:0 0 16px;">Six API endpoints provide release metadata, county statistics, loan-amount distributions, lender rankings, denial reasons, and merger history. The server uses handwritten parameterized SQL through <code>pg</code>. The browser derives comparisons and template-based findings from the returned aggregates.</p>
+<p style="margin:0 0 16px;">The API connects through an environment-provided <code>DATABASE_URL</code> using <code>mme_reader</code>. Its permissions allow reads of the analytical tables and explicitly exclude the unused user tables. Imports run separately under an administrative connection. Successful API responses request a one-day edge-cache lifetime, with stale-while-revalidate support.</p>
+<p style="margin:0 0 16px;">Implementation: <a href="https://github.com/rohan1402/mortgage-market-explorer/tree/main/app/api" style="color:#096b76;text-decoration:underline;">API routes</a>, <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/app/lib/db.js" style="color:#096b76;text-decoration:underline;">database helper</a>, and <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/db/readonly_role.sql" style="color:#096b76;text-decoration:underline;">reader permissions</a>.</p>
+<h3 id="6-design-alternatives-and-measured-performance" style="font-size:23px;line-height:1.3;color:#153d46;border-bottom:2px solid #d9e7e6;padding-bottom:10px;margin:32px 0 16px;">6. Design alternatives and measured performance</h3>
+<p style="margin:0 0 16px;">The midterm experiments compared narrow records, precomputed summaries, and indexes. On the earlier 2021–2024 dataset, storage fell from roughly 305 MB to 211.6 MB after changing the representation and filtering purchased loans. The later five-year database is documented at approximately 254 MB; these figures describe different dataset versions.</p>
+<p style="margin:0 0 16px;">For the historical Q-03 comparison, the median of seven measured runs after warm-up was:</p>
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:18px 0;">
+<thead>
+<tr>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">Application rows</th>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">Direct aggregation</th>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">Summary table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">9,867 (approximately 10,000)</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">2.6 ms</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">1.4 ms</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">98,512 (approximately 100,000)</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">17 ms</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">5.2 ms</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">1,537,805</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">97 ms</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">21 ms</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:0 0 16px;">A tested ordinary index was not selected by PostgreSQL for this broad query. A covering index reduced execution to 57 ms but added about 33 MB and remained slower than the summary-table alternative. Neither experimental index was retained.</p>
+<p style="margin:0 0 16px;"><strong>The live application uses a different query path.</strong> The existing summary includes preapproval outcomes, while the live app's denial denominator excludes them. The live APIs therefore aggregate the application records directly and cache responses.</p>
+<p style="margin:0 0 16px;">The December 7 version of the API SQL was measured using PostgreSQL 18.7 under Ubuntu WSL2, with the database on D:. Exact nested samples of 10,000 and 100,000 cleaned applications were compared with the complete 1,856,124-row dataset. Each query ran once for warm-up and five times for measurement after VACUUM ANALYZE. No analytical indexes were added.</p>
+<p style="margin:0 0 16px;">Selected median execution times in milliseconds:</p>
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:18px 0;">
+<thead>
+<tr>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">Query</th>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">10,000 rows</th>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">100,000 rows</th>
+<th scope="col" style="background-color:#e8f1f0;text-align:left;padding:10px;border:1px solid #cbdcdd;">1,856,124 rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">County statistics</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">3.527</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">32.627</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">357.896</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Loan-amount distribution</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">0.739</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">6.789</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">238.268</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Top lenders in one county/range</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">0.566</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">17.448</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">241.576</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Denial-reason counts</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">0.825</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">7.734</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">199.797</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">Merged lender history</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">1.161</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">6.959</td>
+<td style="padding:10px;border:1px solid #cbdcdd;vertical-align:top;">189.227</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:0 0 16px;">County statistics was slowest by median. Its full-scale plan uses a parallel sequential scan, a hash join to county, partial hash aggregation, and a final grouped aggregation. Two workers plus the leader reduce roughly 1.85 million qualifying records to 525 groups. Complete plans and all five runs are retained for all nine API statements as they existed on December 7, including the two metadata queries. The later 3D maps reuse the same aggregates. The merger query subsequently added the effective-date field for the chart marker; its table entry above is the earlier SQL measurement, not a remeasurement of that change.</p>
+<p style="margin:0 0 16px;">These are database execution times, not page-load or hosted-service timings. The new PostgreSQL 18.7/WSL environment is different from the historical PostgreSQL 16 laptop experiments, so the numbers do not show a code regression. <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/results.md" style="color:#096b76;text-decoration:underline;">All results and methodology</a> · <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/analysis/benchmarks/2026-12-07/mme-county-stats.txt" style="color:#096b76;text-decoration:underline;">Full slowest-query plan</a> · <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/final-report.md" style="color:#096b76;text-decoration:underline;">Final Report</a>.</p>
+<h3 id="7-validation-and-limitations" style="font-size:23px;line-height:1.3;color:#153d46;border-bottom:2px solid #d9e7e6;padding-bottom:10px;margin:32px 0 16px;">7. Validation and limitations</h3>
+<p style="margin:0 0 16px;">December 7 checks confirmed successful responses from all six deployed API endpoints and a release-metadata total exceeding one million application records. JavaScript syntax checks passed. Year, purpose, and tolerance calculations were exercised against the deployed APIs.</p>
+<p style="margin:0 0 16px;">A review found that amount-based county rankings had applied the minimum sample to all county originations. <a href="https://github.com/rohan1402/mortgage-market-explorer/pull/12" style="color:#096b76;text-decoration:underline;">PR #12</a> corrected eligibility to use matching-range originations. Executing the deployed page's data-adapter code against live data verified the boundary: for 2025 home purchases near $3 million (±10%), minimum 23 includes Essex with 23 matches; minimum 24 and minimum 30 return no eligible counties.</p>
+<p style="margin:0 0 16px;">A fresh five-year ETL rebuild completed in 398 seconds, excluding download and installation, and reproduced the deployed application count. The benchmark databases have exact target counts, no orphan denial-reason records, and matching summary totals. A repeat setup run also passed. These checks do not constitute a complete browser interaction or concurrent-load test. On December 9, basic browser checks confirmed populated results on all four investigation screens, including the loan-screen 3D map, and all six deployed API endpoints responded successfully. Automated regression tests, exhaustive browser coverage and concurrent-load testing remain future work.</p>
+<p style="margin:0 0 16px;"><a href="https://github.com/rohan1402/mortgage-market-explorer/pull/18" style="color:#096b76;text-decoration:underline;">PR #18</a> fixed the malformed-county fallback. December 10 checks against the deployed top-lenders endpoint confirmed HTTP 400 for <code>garbage</code> and non-NJ code <code>36013</code>; both <code>34013</code> and <code>013</code> return the selected county, while omitting county returns statewide results. A format-valid but nonexistent code such as <code>34999</code> returns an empty list. Request validation changed; the query SQL did not.</p>
+<p style="margin:0 0 16px;">The data describes reported historical activity, not current mortgage offers or individual approval probabilities. Public loan amounts are reported as $10,000 band midpoints. County comparisons do not control for borrower characteristics and should not be interpreted as causal explanations of denial differences. The final app provides no accounts, saved investigations, watchlists, or loan-pricing comparison feature.</p>
+<h3 id="8-final-report" style="font-size:23px;line-height:1.3;color:#153d46;border-bottom:2px solid #d9e7e6;padding-bottom:10px;margin:32px 0 16px;">8. Final report</h3>
+<p style="margin:0 0 16px;">The <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/docs/final-report.md" style="color:#096b76;text-decoration:underline;">Final Report</a> covers the implemented value proposition, data cleaning and schema decisions, behavior at scale, engineering difficulties, sustainability, and prioritized next steps. It includes the new three-scale measurements and full execution-plan evidence, while distinguishing them from historical design experiments.</p>
+<p style="margin:0 0 16px;">The data pipeline uses public records rather than generated synthetic data. The <a href="https://github.com/rohan1402/mortgage-market-explorer/tree/main/etl" style="color:#096b76;text-decoration:underline;">download and transformation scripts</a> and <a href="https://github.com/rohan1402/mortgage-market-explorer/blob/main/README.md#setup" style="color:#096b76;text-decoration:underline;">setup instructions</a> accompany the codebase so the dataset can be recreated.</p></div>

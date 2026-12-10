@@ -2,17 +2,17 @@
 
 **Course:** Data Management for Advanced Data Science Applications, Fall 2026  
 **Team:** Alex Goferman, Rohan Pant, Junemo Moon, Juhun Kim  
-**Updated:** December 9, 2026
+**Updated:** December 10, 2026
 
 <!-- Publishing notes for the team (omit from Canvas):
-This is a draft for the final Canvas project page, adapted from midterm-page.md.
+This is the final Canvas project page source, adapted from midterm-page.md.
 Use Canvas's rich-text editor; do not assume it renders pasted Markdown.
 The user guide and all 13 screenshots are now on main (PRs #11 and #15).
 Links below point to that current guide and its refreshed 3D-map screenshots.
 Upload docs/images/erd.png to Canvas and embed it in section 4. The screenshot
 links in section 2 identify the existing guide images to upload/embed if desired.
-The Final Report draft is docs/final-report.md. Upload it to Canvas or replace
-its relative links with the submitted GitHub URL after committing/pushing.
+The Final Report is docs/final-report.md. The HTML publishing kit converts
+relative links to GitHub URLs; an optional field accepts a Canvas report URL.
 The report now includes measured current-query timings at all three scales and
 complete captured plans. Keep the evidence links when publishing.
 Before publishing, verify the links and image permissions using student access.
@@ -158,7 +158,9 @@ December 7 checks confirmed successful responses from all six deployed API endpo
 
 A review found that amount-based county rankings had applied the minimum sample to all county originations. [PR #12](https://github.com/rohan1402/mortgage-market-explorer/pull/12) corrected eligibility to use matching-range originations. Executing the deployed page's data-adapter code against live data verified the boundary: for 2025 home purchases near $3 million (±10%), minimum 23 includes Essex with 23 matches; minimum 24 and minimum 30 return no eligible counties.
 
-A fresh five-year ETL rebuild completed in 398 seconds, excluding download and installation, and reproduced the deployed application count. The benchmark databases have exact target counts, no orphan denial-reason records, and matching summary totals. A repeat setup run also passed. These checks do not constitute a complete browser interaction or concurrent-load test. Remaining engineering work includes automated regression tests and rejecting malformed county parameters instead of treating them as an unfiltered request.
+A fresh five-year ETL rebuild completed in 398 seconds, excluding download and installation, and reproduced the deployed application count. The benchmark databases have exact target counts, no orphan denial-reason records, and matching summary totals. A repeat setup run also passed. These checks do not constitute a complete browser interaction or concurrent-load test. On December 9, basic browser checks confirmed populated results on all four investigation screens, including the loan-screen 3D map, and all six deployed API endpoints responded successfully. Automated regression tests, exhaustive browser coverage and concurrent-load testing remain future work.
+
+[PR #18](https://github.com/rohan1402/mortgage-market-explorer/pull/18) fixed the malformed-county fallback. December 10 checks against the deployed top-lenders endpoint confirmed HTTP 400 for `garbage` and non-NJ code `36013`; both `34013` and `013` return the selected county, while omitting county returns statewide results. A format-valid but nonexistent code such as `34999` returns an empty list. Request validation changed; the query SQL did not.
 
 The data describes reported historical activity, not current mortgage offers or individual approval probabilities. Public loan amounts are reported as $10,000 band midpoints. County comparisons do not control for borrower characteristics and should not be interpreted as causal explanations of denial differences. The final app provides no accounts, saved investigations, watchlists, or loan-pricing comparison feature.
 
