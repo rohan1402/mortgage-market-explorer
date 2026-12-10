@@ -19,13 +19,14 @@ _Updated 2026-12-10. When you finish or start a task, update this section in the
 | Fri 10/23 | Midterm project page: ER diagram, schema, data plan, mockups | 7 + 3 + 4 | Team | ✅ Done ([ERD](docs/erd.md), [schema](db/schema.sql), [data plan](docs/data-plan.md), [midterm page](docs/midterm-page.md)) |
 | **Thu 12/10, 5:00 PM** | Working app, link posted on Canvas and open to the class | 15 | Rohan | ✅ Live: https://mortgage-market-explorer.vercel.app. No sign-in needed (public, read-only data). Post the link on Canvas. |
 | **Thu 12/10 or Fri 12/11** (our slot) | Final presentation | 10 | Alex | 🟡 Deck in progress |
-| **Fri 12/11, 11:59 PM** | Codebase + project page | 8 | Junemo | 🟡 Code, [final report](docs/final-report.md) and [final page](docs/final-page.md) on main. Publish the page on Canvas. |
+| **Fri 12/11, 11:59 PM** | Codebase + project page | 8 | Junemo | 🟡 Code, [final report](docs/final-report.md) and [final page](docs/final-page.md) on main. December 10 validation refresh prepared; publish the updated page on Canvas. |
 | **Fri 12/11, 11:59 PM** | User interaction guide | 4 | Juhun | ✅ [User guide](docs/user-guide.md) with 13 screenshots (PRs #11, #15) |
 | Before presentations | Bonus: real bugs found in other teams' apps | +2 | Anyone | — |
 
 ✅ done · 🟡 in progress · ⬜ not started. Late = −5 points.
 
 ### Done so far (newest first, keep about 5)
+- **12/10** Refreshed the final report, project page and HTML editions after PR #18; documented deployed county-input checks and added a standalone Canvas HTML fragment.
 - **12/10** Top-lenders API now rejects a bad `county` value with an error instead of returning the statewide list.
 - **12/9** Final report, final page, Canvas HTML and scale benchmarks merged (PR #16).
 - **12/9** User guide updated for the 3D maps (PR #15).
@@ -34,7 +35,7 @@ _Updated 2026-12-10. When you finish or start a task, update this section in the
 
 ### Next up
 1. Post the live app link on Canvas by Thu 12/10, 5 PM.
-2. Publish the final page on Canvas and check its links.
+2. Merge the December 10 documentation refresh, publish the final page on Canvas and check its links.
 3. Final presentation.
 <!-- status:end -->
 
