@@ -42,11 +42,11 @@ _Updated 2026-12-10. When you finish or start a task, update this section in the
 _Filled in automatically on every push to `main`. Run `scripts/status.sh` to see this brief in your terminal._
 <!-- activity:start -->
 
+- 2026-12-10 · Rohan Pant · Merged PR #18: Reject bad county values; update README status
 - 2026-12-09 · Rohan Pant · Merged PR #16: Final report, Canvas project page, and reproducible scale benchmarks
 - 2026-12-09 · juroomie · Merged PR #15: User guide: update text for the 3D map release
 - 2026-12-08 · Rohan Pant · Merged PR #14: What changed?: count-up numbers, county top/bottom 3, merger date, no formula line
 - 2026-12-08 · Rohan Pant · Merged PR #13: Make the neighbors map 3D
-- 2026-12-08 · juroomie · Merged PR #11: User interaction guide (docs/user-guide.md)
 
 <!-- activity:end -->
 
